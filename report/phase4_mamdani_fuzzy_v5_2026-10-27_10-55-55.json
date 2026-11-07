@@ -1,0 +1,251 @@
+{
+    "phase": 4,
+    "version": "Mamdani-CART-V5",
+    "feature_selection": "BPSO",
+    "decision_tree": "CART",
+    "fuzzy_inference": "Mamdani",
+    "input_features": [
+        "loc",
+        "v_g",
+        "ev_g",
+        "i",
+        "b",
+        "lOBlank",
+        "locCodeAndComment",
+        "branchCount"
+    ],
+    "num_features": 8,
+    "cart_tree_depth": 7,
+    "cart_tree_leaves": 45,
+    "raw_cart_leaf_rules": 45,
+    "raw_contradictory_antecedents": 8,
+    "unique_fuzzy_rules": 32,
+    "mamdani_rules_added": 32,
+    "rules_merged_into_others": 12,
+    "resolved_conflicting_rules": 10,
+    "empty_antecedent_rules_removed": 1,
+    "remaining_contradictions": 0,
+    "mapping_statistics": {
+        "accepted_mappings": 156,
+        "weak_mappings": 0,
+        "ambiguous_mappings": 5
+    },
+    "mapping_configuration": {
+        "minimum_membership": 0.03,
+        "minimum_term_margin": 0.02,
+        "minimum_term_ratio": 1.05,
+        "dominance_require_both": false
+    },
+    "rule_output_distribution_raw": {
+        "VeryLow": 6,
+        "Low": 9,
+        "Medium": 10,
+        "High": 9,
+        "VeryHigh": 11
+    },
+    "rule_output_distribution_final": {
+        "VeryLow": 3,
+        "Low": 10,
+        "Medium": 6,
+        "High": 7,
+        "VeryHigh": 6
+    },
+    "output_variable": "Risk",
+    "output_terms": [
+        "VeryLow",
+        "Low",
+        "Medium",
+        "High",
+        "VeryHigh"
+    ],
+    "output_universe": [
+        0.0,
+        100.0
+    ],
+    "output_mapping": {
+        "risk_limits": [
+            0.15,
+            0.35,
+            0.6,
+            0.8
+        ]
+    },
+    "classification_threshold": 0.5174,
+    "threshold_selected_from": "train_max_f1",
+    "train_best_f1": 0.6406644998194294,
+    "fallback_score": 0.5356669811048835,
+    "mamdani_subdivisions": 200,
+    "train_samples_without_firing_rule": 0,
+    "zero_firing_samples": 0,
+    "score_distribution": {
+        "mean": 0.5552627407179158,
+        "std": 0.15713166661502825,
+        "min": 0.11049935470141971,
+        "max": 0.9179222630175415,
+        "predicted_class_0": 789,
+        "predicted_class_1": 1696
+    },
+    "membership_parameters": {
+        "loc": {
+            "Low": [
+                0.0,
+                0.001,
+                0.21547734551131725
+            ],
+            "Medium": [
+                0.001,
+                0.21547734551131725,
+                0.4343035835772753
+            ],
+            "High": [
+                0.21547734551131725,
+                0.4343035835772753,
+                1.0
+            ]
+        },
+        "v_g": {
+            "Low": [
+                0.0,
+                0.0010000000000000002,
+                0.0187016895506531
+            ],
+            "Medium": [
+                0.0010000000000000002,
+                0.0187016895506531,
+                0.054389735450968146
+            ],
+            "High": [
+                0.0187016895506531,
+                0.054389735450968146,
+                1.0000000000000002
+            ]
+        },
+        "ev_g": {
+            "Low": [
+                0.0,
+                0.001,
+                0.03125454467954114
+            ],
+            "Medium": [
+                0.001,
+                0.03125454467954114,
+                0.09271955135045573
+            ],
+            "High": [
+                0.03125454467954114,
+                0.09271955135045573,
+                1.0
+            ]
+        },
+        "i": {
+            "Low": [
+                0.0,
+                0.07290031760931015,
+                0.20619908720254898
+            ],
+            "Medium": [
+                0.07290031760931015,
+                0.20619908720254898,
+                0.3394978567957878
+            ],
+            "High": [
+                0.20619908720254898,
+                0.3394978567957878,
+                1.0
+            ]
+        },
+        "b": {
+            "Low": [
+                0.0,
+                0.001,
+                0.20855790236964822
+            ],
+            "Medium": [
+                0.001,
+                0.20855790236964822,
+                0.6119584455154836
+            ],
+            "High": [
+                0.20855790236964822,
+                0.6119584455154836,
+                1.0
+            ]
+        },
+        "lOBlank": {
+            "Low": [
+                0.0,
+                0.001,
+                0.02260963815319883
+            ],
+            "Medium": [
+                0.001,
+                0.02260963815319883,
+                0.06781380054485453
+            ],
+            "High": [
+                0.02260963815319883,
+                0.06781380054485453,
+                1.0
+            ]
+        },
+        "locCodeAndComment": {
+            "Low": [
+                0.0,
+                0.001,
+                0.002
+            ],
+            "Medium": [
+                0.001,
+                0.002,
+                0.003
+            ],
+            "High": [
+                0.002,
+                0.003,
+                1.0
+            ]
+        },
+        "branchCount": {
+            "Low": [
+                0.0,
+                0.0199999999999999,
+                0.06
+            ],
+            "Medium": [
+                0.0199999999999999,
+                0.06,
+                0.1999999999999999
+            ],
+            "High": [
+                0.06,
+                0.1999999999999999,
+                1.0
+            ]
+        }
+    },
+    "metrics": {
+        "threshold": 0.5174,
+        "accuracy": 0.5887323943661972,
+        "balanced_accuracy": 0.6104472315797206,
+        "precision": 0.5241745283018868,
+        "recall": 0.8052536231884058,
+        "f1_score": 0.635,
+        "mcc": 0.2357842440436504,
+        "specificity": 0.41564083997103546,
+        "sensitivity": 0.8052536231884058,
+        "roc_auc": 0.6689396861127728,
+        "pr_auc": 0.5903451541822197,
+        "valid_samples": 2485,
+        "invalid_samples": 0,
+        "true_negatives": 574,
+        "false_positives": 807,
+        "false_negatives": 215,
+        "true_positives": 889
+    },
+    "confusion_matrix": {
+        "TN": 574,
+        "FP": 807,
+        "FN": 215,
+        "TP": 889
+    }
+}

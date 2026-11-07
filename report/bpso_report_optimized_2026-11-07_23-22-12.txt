@@ -1,0 +1,112 @@
+======================================================================
+--- BPSO FEATURE SELECTION (OPTIMIZED) ---
+======================================================================
+
+[STEP 1] Loading training data...
+----------------------------------------------------------------------
+✓ Data Loaded Successfully
+  X_train shape: (9939, 21)
+  Total Initial Features: 21
+  Training samples: 9939
+
+[STEP 2] BPSO Parameters Setup (Optimized)
+----------------------------------------------------------------------
+Particles: 50
+Iterations: 100
+Inertia (w): 0.7
+Cognitive (c1): 2.0
+Social (c2): 2.0
+Feature constraints: [8, 15]
+Diversity Restart threshold: 20 iterations
+Early Stopping Patience: 30 iterations
+Restart Ratio: 0.5
+Fitness Metric: F1 Score
+
+[STEP 3] Initializing particles...
+----------------------------------------------------------------------
+✓ 50 particles initialized
+
+[STEP 4] Starting BPSO Optimization...
+----------------------------------------------------------------------
+Iteration 001/100 | Best CV F1: 0.6411 | Selected Features: 11
+Iteration 005/100 | Best CV F1: 0.6456 | Selected Features: 13
+Iteration 010/100 | Best CV F1: 0.6500 | Selected Features: 12
+Iteration 015/100 | Best CV F1: 0.6504 | Selected Features: 12
+Iteration 020/100 | Best CV F1: 0.6515 | Selected Features: 10
+Iteration 025/100 | Best CV F1: 0.6520 | Selected Features: 9
+Iteration 030/100 | Best CV F1: 0.6520 | Selected Features: 9
+Iteration 035/100 | Best CV F1: 0.6520 | Selected Features: 9
+Iteration 040/100 | Best CV F1: 0.6520 | Selected Features: 9
+
+>>> Diversity Restart at iteration 44 (no improvement for 20 iters)
+Iteration 045/100 | Best CV F1: 0.6520 | Selected Features: 9
+Iteration 050/100 | Best CV F1: 0.6525 | Selected Features: 8
+Iteration 055/100 | Best CV F1: 0.6525 | Selected Features: 8
+Iteration 060/100 | Best CV F1: 0.6525 | Selected Features: 8
+Iteration 065/100 | Best CV F1: 0.6525 | Selected Features: 8
+
+>>> Diversity Restart at iteration 66 (no improvement for 20 iters)
+Iteration 070/100 | Best CV F1: 0.6525 | Selected Features: 8
+Iteration 075/100 | Best CV F1: 0.6525 | Selected Features: 8
+
+>>> Early Stopping: No improvement for 30 iterations
+>>> Stopping at iteration 76/100
+
+[STEP 5] Extracting selected features...
+----------------------------------------------------------------------
+✓ Final Best CV F1: 0.6525
+✓ Total Selected Features: 8 out of 21
+✓ Reduction: 61.9%
+✓ Diversity Restarts: 2
+
+Selected Features:
+  1. loc
+  2. v(g)
+  3. ev(g)
+  4. n
+  5. i
+  6. lOCode
+  7. lOBlank
+  8. locCodeAndComment
+
+[STEP 6] Saving convergence curve...
+----------------------------------------------------------------------
+✓ Convergence curve saved to: ../../report/convergence_curve_2026-11-07_23-22-12.png
+
+[STEP 7] Filtering X_train...
+----------------------------------------------------------------------
+✓ X_train filtered: (9939, 8)
+
+[STEP 8] Loading and filtering X_test...
+----------------------------------------------------------------------
+✓ X_test loaded: (2485, 21)
+✓ X_test filtered: (2485, 8)
+✓ X_train and X_test both have 8 features now!
+
+[STEP 9] Saving filtered datasets...
+----------------------------------------------------------------------
+✓ Saved: ../../data/processed/X_train_selected.csv
+✓ Saved: ../../data/processed/X_test_selected.csv
+✓ Saved: ../../data/processed/selected_feature_names.txt
+
+======================================================================
+--- BPSO FEATURE SELECTION COMPLETED ---
+======================================================================
+
+SUMMARY:
+  Original features: 21
+  Selected features: 8
+  Reduction: 61.9%
+  CV F1 Score: 0.6525
+  Total iterations executed: 76
+  Diversity restarts: 2
+
+OUTPUT FILES:
+  X_train_selected.csv
+  X_test_selected.csv
+  selected_feature_names.txt
+  convergence_curve_2026-11-07_23-22-12.png
+
+Ready for Phase 3: Decision Tree!
+Report: ../../report/bpso_report_optimized_2026-11-07_23-22-12.txt
+======================================================================

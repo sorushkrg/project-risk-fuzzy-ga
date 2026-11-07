@@ -1,0 +1,290 @@
+================================================================================
+--- DECISION TREE TRAINING & OPTIMIZATION (PHASE 3) - CART ALGORITHM ---
+================================================================================
+
+[INFO] Decision Tree Type:
+--------------------------------------------------------------------------------
+
+🌳 ALGORITHM: CART (Classification and Regression Trees)
+────────────────────────────────────────────────────────
+• نوع: Binary Classification Decision Tree
+• معیار تقسیم: Gini Index یا Entropy
+• روش: Greedy (بهترین تقسیم در هر گره)
+• خصوصیات:
+  ✅ تک درخت (غیر ensemble)
+  ✅ قابل تفسیر (Interpretable)
+  ✅ قوانین استخراج شدنی
+  ✅ برای Fuzzification مناسب
+
+تفاوت Gini vs Entropy:
+• Gini: معیار impurity با محاسبات معمولاً ساده‌تر
+• Entropy: مبتنی بر Information Gain
+• انتخاب نهایی: بر اساس Cross-Validation
+
+
+[STEP 1] Loading selected data...
+--------------------------------------------------------------------------------
+✓ Data Loaded Successfully
+  X_train shape: (7125, 9)
+  X_test shape: (2485, 9)
+  Total Features: 9
+  Features: ['v(g)', 'iv(g)', 'l', 'd', 'i', 't', 'locCodeAndComment', 'uniq_Op', 'total_Opnd']
+
+  y_train distribution: {0: 5522, 1: 1603}
+  y_test distribution: {0: 1381, 1: 1104}
+
+✓ Training data loaded BEFORE SMOTE.
+
+[STEP 2] GridSearchCV - Finding Best Parameters...
+--------------------------------------------------------------------------------
+
+CCP Alpha candidates:
+[0.00000000e+00 1.00000000e-06 1.93069773e-06 3.72759372e-06
+ 7.19685673e-06 1.38949549e-05 2.68269580e-05 5.17947468e-05
+ 1.00000000e-04 1.93069773e-04 3.72759372e-04 7.19685673e-04
+ 1.38949549e-03 2.68269580e-03 5.17947468e-03 1.00000000e-02]
+Parameter Grid:
+  classifier__ccp_alpha: [0.00000000e+00 1.00000000e-06 1.93069773e-06 3.72759372e-06
+ 7.19685673e-06 1.38949549e-05 2.68269580e-05 5.17947468e-05
+ 1.00000000e-04 1.93069773e-04 3.72759372e-04 7.19685673e-04
+ 1.38949549e-03 2.68269580e-03 5.17947468e-03 1.00000000e-02]
+  classifier__max_depth: [5, 6, 7, 8]
+  classifier__min_samples_split: [5, 10, 20, 30]
+  classifier__min_samples_leaf: [5, 10, 15, 20]
+  classifier__criterion: ['gini', 'entropy']
+
+Total combinations: 2048
+Total model trainings: 10240
+Fitting 5 folds for each of 2048 candidates, totalling 10240 fits
+
+[DEPTH ANALYSIS]
+--------------------------------------------------------------------------------
+ param_classifier__max_depth  mean_cv_f1  mean_train_f1   f1_gap
+                           5    0.394173       0.412298 0.018125
+                           6    0.396259       0.425801 0.029542
+                           7    0.397290       0.445258 0.047968
+                           8    0.397526       0.453784 0.056258
+
+✅ GridSearchCV Completed!
+
+  Best Parameters:
+    • classifier__ccp_alpha: 0.005179474679231208
+    • classifier__criterion: entropy
+    • classifier__max_depth: 8
+    • classifier__min_samples_leaf: 5
+    • classifier__min_samples_split: 5
+
+  Best CV F1-Score: 0.3975
+
+[OVERFITTING CHECK]
+--------------------------------------------------------------------------------
+  Mean Training F1: 0.4086
+  Mean CV F1:       0.3975
+  Train-CV Gap:     0.0111
+  ✓ Overfitting risk: LOW
+
+[STEP 3] Extracting Best Model...
+--------------------------------------------------------------------------------
+✓ Best Pipeline extracted
+✓ CART classifier extracted
+
+Best Parameters:
+  classifier__ccp_alpha: 0.005179474679231208
+  classifier__criterion: entropy
+  classifier__max_depth: 8
+  classifier__min_samples_leaf: 5
+  classifier__min_samples_split: 5
+
+Best CV F1-Score: 0.3975
+✓ Tree depth: 7
+✓ Tree leaf nodes: 12
+
+[STEP 4] Optimizing Decision Threshold...
+--------------------------------------------------------------------------------
+
+[STEP 4] Optimizing Decision Threshold...
+--------------------------------------------------------------------------------
+Default threshold (0.50) OOF F1: 0.3991
+Best threshold: 0.38 -> OOF F1: 0.4033
+
+Threshold Optimization Results:
+ threshold       f1  precision   recall
+       0.3 0.381506   0.241998 0.900811
+       0.4 0.398137   0.317608 0.533375
+       0.5 0.399076   0.339153 0.484716
+       0.6 0.332196   0.423598 0.273238
+       0.7 0.303586   0.457862 0.227074
+✓ Default threshold (0.50) OOF F1: 0.3991
+✓ Best threshold found: 0.38 → OOF F1: 0.4033
+
+[STEP 5] Model Evaluation on Test Set...
+--------------------------------------------------------------------------------
+Default threshold (0.50) Test F1: 0.6833
+Optimized threshold (0.38) selected from training OOF predictions
+✓ Default threshold (0.50) Test F1: 0.6833
+✓ Optimized threshold (0.38) selected from training OOF predictions
+
+================================================================================
+FINAL PERFORMANCE METRICS:
+================================================================================
+Accuracy:  0.7066 (70.66%)
+Precision: 0.6564 (65.64%)
+Recall:    0.7129 (71.29%)
+F1-Score:  0.6835
+ROC-AUC:   0.7890
+
+Confusion Matrix:
+  True Negatives:  969
+  False Positives: 412
+  False Negatives: 317
+  True Positives:  787
+
+Additional Metrics:
+  Specificity (True Negative Rate): 0.7017
+  Sensitivity (True Positive Rate): 0.7129
+
+Detailed Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.75      0.70      0.73      1381
+           1       0.66      0.71      0.68      1104
+
+    accuracy                           0.71      2485
+   macro avg       0.70      0.71      0.71      2485
+weighted avg       0.71      0.71      0.71      2485
+
+
+[STEP 6] Feature Importance Analysis...
+--------------------------------------------------------------------------------
+
+Feature Importance Ranking:
+--------------------------------------------------------------------------------
+          feature  importance  importance_percent
+            iv(g)         1.0               100.0
+             v(g)         0.0                 0.0
+                l         0.0                 0.0
+                d         0.0                 0.0
+                i         0.0                 0.0
+                t         0.0                 0.0
+locCodeAndComment         0.0                 0.0
+          uniq_Op         0.0                 0.0
+       total_Opnd         0.0                 0.0
+
+✓ Feature importance saved to: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/feature_importance.csv
+✓ Total features analyzed: 9
+
+[CART SPLIT FEATURE ANALYSIS]
+--------------------------------------------------------------------------------
+
+Features actually used by CART:
+iv(g)    11
+
+Total internal nodes: 11
+Unique features used: 1
+
+Detailed split information:
+--------------------------------------------------------------------------------
+Node: 0 | Feature: iv(g) | Threshold: 0.0909636654 | Samples: 9939
+Node: 1 | Feature: iv(g) | Threshold: 0.0001246533 | Samples: 6789
+Node: 3 | Feature: iv(g) | Threshold: 0.0302949436 | Samples: 4600
+Node: 5 | Feature: iv(g) | Threshold: 0.0303472886 | Samples: 4366
+Node: 7 | Feature: iv(g) | Threshold: 0.0605888423 | Samples: 2293
+Node: 9 | Feature: iv(g) | Threshold: 0.0607070178 | Samples: 2104
+Node: 11 | Feature: iv(g) | Threshold: 0.0908903554 | Samples: 935
+Node: 14 | Feature: iv(g) | Threshold: 0.1211836413 | Samples: 3150
+Node: 16 | Feature: iv(g) | Threshold: 0.2424829900 | Samples: 3001
+Node: 17 | Feature: iv(g) | Threshold: 0.1213266328 | Samples: 1766
+Node: 19 | Feature: iv(g) | Threshold: 0.1514840722 | Samples: 1268
+
+[FEATURE VARIABILITY CHECK]
+--------------------------------------------------------------------------------
+                   nunique  min  max       std
+v(g)                  54.0  0.0  1.0  0.162768
+iv(g)                 35.0  0.0  1.0  0.156261
+l                     49.0  0.0  1.0  0.199963
+d                   2299.0  0.0  1.0  0.177558
+i                   3659.0  0.0  1.0  0.165116
+t                   5452.0  0.0  1.0  0.134127
+locCodeAndComment      9.0  0.0  1.0  0.156223
+uniq_Op               34.0  0.0  1.0  0.225834
+total_Opnd           365.0  0.0  1.0  0.161211
+
+[CORRELATION WITH iv(g)]
+--------------------------------------------------------------------------------
+iv(g)                1.000000
+v(g)                 0.873207
+total_Opnd           0.624288
+t                    0.614351
+d                    0.525095
+i                    0.412262
+uniq_Op              0.383559
+l                   -0.349152
+locCodeAndComment    0.299737
+
+[STEP 7] Extracting Decision Rules...
+--------------------------------------------------------------------------------
+✓ Tree structure saved to: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/tree_rules_text.txt
+
+[ORIGINAL DATA SUPPORT CHECK]
+--------------------------------------------------------------------------------
+Original training samples: 7125
+Original samples assigned to leaves: 7125
+Samples used to fit CART: 9939
+Leaves without original samples: 4
+
+✓ Extracted 12 rules
+✓ Rules saved to: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/extracted_rules.csv
+
+First 5 Extracted Rules:
+ rule_id                                                                                                       condition  predicted_class  confidence  samples  defect_prob  model_defect_score  samples_model_fit  depth
+       0                                                                             iv(g) <= 0.0910 AND iv(g) <= 0.0001                0    0.693871     1891     0.144368            0.306129               2189      2
+       1                                                          iv(g) <= 0.0910 AND iv(g) > 0.0001 AND iv(g) <= 0.0303                1    0.996579        1     0.000000            0.996579                234      3
+       2                                       iv(g) <= 0.0910 AND iv(g) > 0.0001 AND iv(g) > 0.0303 AND iv(g) <= 0.0303                0    0.627717     1696     0.170991            0.372283               2073      4
+       3                    iv(g) <= 0.0910 AND iv(g) > 0.0001 AND iv(g) > 0.0303 AND iv(g) > 0.0303 AND iv(g) <= 0.0606                1    1.000000        0          NaN            1.000000                189      5
+       4 iv(g) <= 0.0910 AND iv(g) > 0.0001 AND iv(g) > 0.0303 AND iv(g) > 0.0303 AND iv(g) > 0.0606 AND iv(g) <= 0.0607                0    0.635179     1015     0.210837            0.364821               1169      6
+
+Rule Statistics:
+--------------------------------------------------------------------------------
+Defect rules (Class 1): 9
+Non-defect rules (Class 0): 3
+Total samples covered by leaves: 7125
+
+[STEP 8] Creating Visualizations...
+--------------------------------------------------------------------------------
+✓ Visualizations saved to: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/decision_tree_visualizations_2026-11-03_10-56-39.png
+
+[STEP 9] Saving Model & Configuration...
+--------------------------------------------------------------------------------
+✓ Complete Pipeline saved: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/decision_tree_pipeline_optimized.pkl
+✓ CART Classifier saved: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/decision_tree_model_optimized.pkl
+✓ Configuration saved: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/decision_tree_config.json
+
+================================================================================
+--- DECISION TREE OPTIMIZATION COMPLETED ---
+================================================================================
+
+📊 FINAL SUMMARY:
+  Algorithm: CART (Classification and Regression Trees)
+  Features: 9
+  Accuracy: 0.7066 (70.66%)
+  Precision: 0.6564 (65.64%)
+  Recall: 0.7129 (71.29%)
+  F1-Score: 0.6835
+  ROC-AUC: 0.7890
+  Rules extracted: 12
+  Tree depth: 7
+  Decision threshold: 0.38
+
+📁 OUTPUT FILES:
+  ✓ decision_tree_model_optimized.pkl
+  ✓ extracted_rules.csv
+  ✓ tree_rules_text.txt
+  ✓ feature_importance.csv
+  ✓ decision_tree_config.json
+  ✓ decision_tree_visualizations_*.png
+
+✅ Ready for Phase 4: Fuzzification!
+📝 Report saved to: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/decision_tree_optimized_2026-11-03_10-56-39.txt
+  ✓ decision_tree_pipeline_optimized.pkl
+  ✓ decision_tree_model_optimized.pkl
+================================================================================

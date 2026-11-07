@@ -5,54 +5,55 @@
       "loc",
       "v(g)",
       "ev(g)",
+      "n",
       "i",
-      "b",
+      "lOCode",
       "lOBlank",
-      "locCodeAndComment",
-      "branchCount"
+      "locCodeAndComment"
     ],
     "feature_count": 8,
-    "training_date": "2026-09-07_09-04-47"
+    "training_date": "2026-11-07_23-39-06"
   },
   "model_parameters": {
     "max_depth": 7,
-    "min_samples_split": 30,
-    "min_samples_leaf": 10,
+    "min_samples_split": 5,
+    "min_samples_leaf": 5,
     "criterion": "gini",
-    "ccp_alpha": 0.00037792393112774463,
+    "ccp_alpha": 0.00057244262104289,
     "class_weight": "balanced",
-    "decision_threshold": 0.4400000000000002
+    "decision_threshold": 0.38000000000000017
   },
   "gridsearch_info": {
-    "best_cv_score": 0.7019987540169287,
+    "best_cv_score": 0.7056554925588515,
     "cv_folds": 5,
-    "scoring_metric": "f1_weighted",
+    "scoring_metric": "f1",
     "total_combinations_tested": 3840
   },
   "threshold_optimization": {
     "method": "Out-of-Fold predictions on training data",
     "default_threshold": 0.5,
-    "optimized_threshold": 0.4400000000000002,
-    "best_oof_f1": 0.7024117586171204
+    "optimized_threshold": 0.38000000000000017,
+    "best_oof_f1": 0.7104598281960586
   },
   "model_structure": {
     "tree_depth": 7,
-    "tree_leaf_nodes": 45,
-    "total_rules": 45
+    "tree_leaf_nodes": 40,
+    "total_rules": 40
   },
   "performance_metrics": {
-    "accuracy": 0.7070422535211267,
-    "precision": 0.638235294117647,
-    "recall": 0.7862318840579711,
-    "f1_score": 0.7045454545454546,
-    "roc_auc": 0.7826316521319355,
-    "specificity": 0.6437364228819696,
-    "sensitivity": 0.7862318840579711
+    "accuracy": 0.6985915492957746,
+    "precision": 0.6272401433691757,
+    "recall": 0.792572463768116,
+    "f1_score": 0.7002801120448179,
+    "roc_auc": 0.7836161571639958,
+    "mcc": 0.41659068916834735,
+    "specificity": 0.6234612599565532,
+    "sensitivity": 0.792572463768116
   },
   "confusion_matrix": {
-    "true_negatives": 889,
-    "false_positives": 492,
-    "false_negatives": 236,
-    "true_positives": 868
+    "true_negatives": 861,
+    "false_positives": 520,
+    "false_negatives": 229,
+    "true_positives": 875
   }
 }
