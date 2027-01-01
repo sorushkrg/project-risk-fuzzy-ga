@@ -1,0 +1,75 @@
+{
+  "model_info": {
+    "algorithm": "C4.5-style (v5)",
+    "implementation": "From Scratch",
+    "training_date": "2026-11-27_12-32-37",
+    "features": [
+      "loc",
+      "v(g)",
+      "ev(g)",
+      "n",
+      "i",
+      "b",
+      "lOCode",
+      "lOBlank",
+      "locCodeAndComment"
+    ],
+    "data_path": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/data/processed/X_train_selected_ga.csv"
+  },
+  "v5_fixes": {
+    "A_candidate_thresholds": "all distinct adjacent value midpoints (like CART)",
+    "B_param_grid": "max_depth up to 9, min_samples_leaf down to 3",
+    "C_threshold_search": "specificity floor >= 0.30"
+  },
+  "optimization": {
+    "best_params": {
+      "max_depth": 9,
+      "min_samples_split": 10,
+      "min_samples_leaf": 5,
+      "confidence_factor": 0.25
+    },
+    "best_mean_cv_f1": 0.6223604327587011,
+    "train_cv_gap": 0.023431213352624436,
+    "overfitting_risk": "LOW"
+  },
+  "threshold_optimization": {
+    "method": "specificity-constrained OOF F1 maximization",
+    "min_specificity_floor": 0.3,
+    "chosen_threshold": 0.34,
+    "oof_f1_at_threshold": 0.6780232122800449,
+    "oof_specificity_at_threshold": 0.5210068815646505
+  },
+  "tree_structure": {
+    "depth": 9,
+    "nodes": 119,
+    "leaf_nodes": 60,
+    "pruning_changes": 42,
+    "rules": 60
+  },
+  "visualizations": {
+    "figures_directory": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/figures",
+    "tree_png": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/figures/c45_tree_structure_v5_2026-11-27_12-32-37.png",
+    "tree_pdf": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/figures/c45_tree_structure_v5_2026-11-27_12-32-37.pdf",
+    "feature_importance_png": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/figures/c45_feature_importance_v5_2026-11-27_12-32-37.png",
+    "feature_importance_pdf": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/figures/c45_feature_importance_v5_2026-11-27_12-32-37.pdf",
+    "confusion_matrix_png": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/figures/c45_confusion_matrix_v5_2026-11-27_12-32-37.png",
+    "confusion_matrix_pdf": "/home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/figures/c45_confusion_matrix_v5_2026-11-27_12-32-37.pdf"
+  },
+  "metrics": {
+    "prediction_threshold": 0.34,
+    "accuracy": 0.6684104627766599,
+    "balanced_accuracy": 0.6884933596742542,
+    "precision": 0.5854700854700855,
+    "recall": 0.8686594202898551,
+    "f1_score": 0.6994894237782641,
+    "roc_auc": 0.7637942207390149,
+    "pr_auc": 0.696909124283001,
+    "mcc": 0.3951925720297774,
+    "specificity": 0.5083272990586531,
+    "sensitivity": 0.8686594202898551,
+    "true_negatives": 702,
+    "false_positives": 679,
+    "false_negatives": 145,
+    "true_positives": 959
+  }
+}

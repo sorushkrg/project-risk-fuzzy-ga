@@ -1,0 +1,689 @@
+{
+    "phase": 5,
+    "version": "GA-MF-Optimization-V1",
+    "feature_selection": "BPSO",
+    "decision_tree": "CART",
+    "fuzzy_inference": "Mamdani",
+    "ga_config": {
+        "population_size": 20,
+        "num_generations": 30,
+        "num_parents_mating": 8,
+        "mutation_percent_genes": 15,
+        "keep_elitism": 2,
+        "search_subdivisions": 100,
+        "final_subdivisions": 500,
+        "validation_fraction": 0.2,
+        "random_state": 42
+    },
+    "input_features": [
+        "loc",
+        "v_g",
+        "ev_g",
+        "n",
+        "i",
+        "lOCode",
+        "lOBlank",
+        "locCodeAndComment"
+    ],
+    "num_features": 8,
+    "num_genes": 24,
+    "frozen_rule_count": 36,
+    "classification_threshold_ga_fitness": 0.5,
+    "optimal_threshold": 0.49,
+    "validation_mcc_at_optimal_threshold": 0.29389342338461094,
+    "validation_mcc_ga_fitness": 0.29443252324131597,
+    "threshold_sweep": [
+        {
+            "threshold": 0.3,
+            "val_mcc": 0.0
+        },
+        {
+            "threshold": 0.31,
+            "val_mcc": 0.0
+        },
+        {
+            "threshold": 0.32,
+            "val_mcc": 0.0
+        },
+        {
+            "threshold": 0.33,
+            "val_mcc": 0.0
+        },
+        {
+            "threshold": 0.34,
+            "val_mcc": 0.0
+        },
+        {
+            "threshold": 0.35,
+            "val_mcc": 0.0
+        },
+        {
+            "threshold": 0.36,
+            "val_mcc": 0.028367730248658577
+        },
+        {
+            "threshold": 0.37,
+            "val_mcc": 0.03475198247700796
+        },
+        {
+            "threshold": 0.38,
+            "val_mcc": 0.1539313324522803
+        },
+        {
+            "threshold": 0.39,
+            "val_mcc": 0.17551763255867892
+        },
+        {
+            "threshold": 0.4,
+            "val_mcc": 0.20303884733543473
+        },
+        {
+            "threshold": 0.41,
+            "val_mcc": 0.20201291223686038
+        },
+        {
+            "threshold": 0.42,
+            "val_mcc": 0.19853445826902635
+        },
+        {
+            "threshold": 0.43,
+            "val_mcc": 0.19697724936089628
+        },
+        {
+            "threshold": 0.44,
+            "val_mcc": 0.19790760792096504
+        },
+        {
+            "threshold": 0.45,
+            "val_mcc": 0.1966658893248405
+        },
+        {
+            "threshold": 0.46,
+            "val_mcc": 0.27843673608761943
+        },
+        {
+            "threshold": 0.47,
+            "val_mcc": 0.2850550624874049
+        },
+        {
+            "threshold": 0.48,
+            "val_mcc": 0.286057004843603
+        },
+        {
+            "threshold": 0.49,
+            "val_mcc": 0.29389342338461094
+        },
+        {
+            "threshold": 0.5,
+            "val_mcc": 0.29049658361147374
+        },
+        {
+            "threshold": 0.51,
+            "val_mcc": 0.1872930292130523
+        },
+        {
+            "threshold": 0.52,
+            "val_mcc": 0.1702381150093782
+        },
+        {
+            "threshold": 0.53,
+            "val_mcc": 0.13855317452860794
+        },
+        {
+            "threshold": 0.54,
+            "val_mcc": 0.12261363772495004
+        },
+        {
+            "threshold": 0.55,
+            "val_mcc": 0.058253565896432075
+        },
+        {
+            "threshold": 0.56,
+            "val_mcc": 0.041565950568160044
+        },
+        {
+            "threshold": 0.57,
+            "val_mcc": 0.020823645611279112
+        },
+        {
+            "threshold": 0.58,
+            "val_mcc": 0.014154609548695466
+        },
+        {
+            "threshold": 0.59,
+            "val_mcc": -0.013132988903865248
+        },
+        {
+            "threshold": 0.6,
+            "val_mcc": -0.015387784179236488
+        },
+        {
+            "threshold": 0.61,
+            "val_mcc": -0.032950084327346946
+        },
+        {
+            "threshold": 0.62,
+            "val_mcc": -0.03578528089634314
+        },
+        {
+            "threshold": 0.63,
+            "val_mcc": -0.028045574898509906
+        },
+        {
+            "threshold": 0.64,
+            "val_mcc": -0.022283773871657548
+        },
+        {
+            "threshold": 0.65,
+            "val_mcc": -0.03494017996579971
+        },
+        {
+            "threshold": 0.66,
+            "val_mcc": -0.01227276770427289
+        },
+        {
+            "threshold": 0.67,
+            "val_mcc": -0.01227276770427289
+        },
+        {
+            "threshold": 0.68,
+            "val_mcc": -0.004463306077033752
+        },
+        {
+            "threshold": 0.69,
+            "val_mcc": -0.004463306077033752
+        },
+        {
+            "threshold": 0.7,
+            "val_mcc": 0.005045690989572278
+        }
+    ],
+    "fitness_history": [
+        0.2638889922839256,
+        0.2638889922839256,
+        0.2638889922839256,
+        0.27233312567133644,
+        0.2724122927716179,
+        0.2731094080391125,
+        0.2767442029491069,
+        0.2783591153859518,
+        0.2783591153859518,
+        0.2783591153859518,
+        0.2783591153859518,
+        0.27892491646209217,
+        0.280390441495397,
+        0.28177100636279445,
+        0.28352788855911465,
+        0.28601064731237674,
+        0.2878054839309849,
+        0.2915928722116046,
+        0.2915928722116046,
+        0.2925388616273577,
+        0.2925388616273577,
+        0.2936348779462493,
+        0.2936348779462493,
+        0.2936348779462493,
+        0.2936348779462493,
+        0.2936348779462493,
+        0.2936348779462493,
+        0.2936348779462493,
+        0.29443252324131597,
+        0.29443252324131597,
+        0.29443252324131597
+    ],
+    "baseline_anchors": {
+        "loc": [
+            0.0,
+            0.03328726917853053,
+            0.08394648015506521,
+            0.2303394583311112,
+            1.0
+        ],
+        "v_g": [
+            0.0,
+            0.023559505048279555,
+            0.052405658894433355,
+            0.19716221953813845,
+            1.0000000000000002
+        ],
+        "ev_g": [
+            0.0,
+            0.02,
+            0.04,
+            0.1326842620037496,
+            1.0
+        ],
+        "n": [
+            0.0,
+            0.02,
+            0.04395666735194558,
+            0.17223153332701516,
+            1.0
+        ],
+        "i": [
+            0.0,
+            0.06995341090848581,
+            0.14329941588794354,
+            0.27217994465048867,
+            1.0
+        ],
+        "lOCode": [
+            0.0,
+            0.0415398786775171,
+            0.0805773546544549,
+            0.17713561408164427,
+            1.0
+        ],
+        "lOBlank": [
+            0.0,
+            0.02,
+            0.0681397676129232,
+            0.19882893477651203,
+            1.0
+        ],
+        "locCodeAndComment": [
+            0.0,
+            0.03198406286537647,
+            0.051984062865376476,
+            0.07198406286537648,
+            1.0
+        ]
+    },
+    "final_anchors": {
+        "loc": [
+            0.0,
+            0.07020229579540783,
+            0.09493371052252876,
+            0.3244394741439174,
+            1.0
+        ],
+        "v_g": [
+            0.0,
+            0.020000000000000004,
+            0.04000000000000001,
+            0.08782024079634433,
+            1.0000000000000002
+        ],
+        "ev_g": [
+            0.0,
+            0.02,
+            0.17897690471827848,
+            0.2592300481894278,
+            1.0
+        ],
+        "n": [
+            0.0,
+            0.02,
+            0.12332913595201665,
+            0.16376974610223383,
+            1.0
+        ],
+        "i": [
+            0.0,
+            0.06745891212723455,
+            0.2854091953557899,
+            0.5236240796067869,
+            1.0
+        ],
+        "lOCode": [
+            0.0,
+            0.02190556062432509,
+            0.055063498888965806,
+            0.1979975456861226,
+            1.0
+        ],
+        "lOBlank": [
+            0.0,
+            0.02,
+            0.04,
+            0.3208192991555273,
+            1.0
+        ],
+        "locCodeAndComment": [
+            0.0,
+            0.05782635057034996,
+            0.2146226442885337,
+            0.28702133969489085,
+            1.0
+        ]
+    },
+    "baseline_mfs_params": {
+        "loc": {
+            "Low": [
+                0.0,
+                0.03328726917853053,
+                0.08394648015506521
+            ],
+            "Medium": [
+                0.03328726917853053,
+                0.08394648015506521,
+                0.2303394583311112
+            ],
+            "High": [
+                0.08394648015506521,
+                0.2303394583311112,
+                1.0
+            ]
+        },
+        "v_g": {
+            "Low": [
+                0.0,
+                0.023559505048279555,
+                0.052405658894433355
+            ],
+            "Medium": [
+                0.023559505048279555,
+                0.052405658894433355,
+                0.19716221953813845
+            ],
+            "High": [
+                0.052405658894433355,
+                0.19716221953813845,
+                1.0000000000000002
+            ]
+        },
+        "ev_g": {
+            "Low": [
+                0.0,
+                0.02,
+                0.04
+            ],
+            "Medium": [
+                0.02,
+                0.04,
+                0.1326842620037496
+            ],
+            "High": [
+                0.04,
+                0.1326842620037496,
+                1.0
+            ]
+        },
+        "n": {
+            "Low": [
+                0.0,
+                0.02,
+                0.04395666735194558
+            ],
+            "Medium": [
+                0.02,
+                0.04395666735194558,
+                0.17223153332701516
+            ],
+            "High": [
+                0.04395666735194558,
+                0.17223153332701516,
+                1.0
+            ]
+        },
+        "i": {
+            "Low": [
+                0.0,
+                0.06995341090848581,
+                0.14329941588794354
+            ],
+            "Medium": [
+                0.06995341090848581,
+                0.14329941588794354,
+                0.27217994465048867
+            ],
+            "High": [
+                0.14329941588794354,
+                0.27217994465048867,
+                1.0
+            ]
+        },
+        "lOCode": {
+            "Low": [
+                0.0,
+                0.0415398786775171,
+                0.0805773546544549
+            ],
+            "Medium": [
+                0.0415398786775171,
+                0.0805773546544549,
+                0.17713561408164427
+            ],
+            "High": [
+                0.0805773546544549,
+                0.17713561408164427,
+                1.0
+            ]
+        },
+        "lOBlank": {
+            "Low": [
+                0.0,
+                0.02,
+                0.0681397676129232
+            ],
+            "Medium": [
+                0.02,
+                0.0681397676129232,
+                0.19882893477651203
+            ],
+            "High": [
+                0.0681397676129232,
+                0.19882893477651203,
+                1.0
+            ]
+        },
+        "locCodeAndComment": {
+            "Low": [
+                0.0,
+                0.03198406286537647,
+                0.051984062865376476
+            ],
+            "Medium": [
+                0.03198406286537647,
+                0.051984062865376476,
+                0.07198406286537648
+            ],
+            "High": [
+                0.051984062865376476,
+                0.07198406286537648,
+                1.0
+            ]
+        }
+    },
+    "final_mfs_params": {
+        "loc": {
+            "Low": [
+                0.0,
+                0.07020229579540783,
+                0.09493371052252876
+            ],
+            "Medium": [
+                0.07020229579540783,
+                0.09493371052252876,
+                0.3244394741439174
+            ],
+            "High": [
+                0.09493371052252876,
+                0.3244394741439174,
+                1.0
+            ]
+        },
+        "v_g": {
+            "Low": [
+                0.0,
+                0.020000000000000004,
+                0.04000000000000001
+            ],
+            "Medium": [
+                0.020000000000000004,
+                0.04000000000000001,
+                0.08782024079634433
+            ],
+            "High": [
+                0.04000000000000001,
+                0.08782024079634433,
+                1.0000000000000002
+            ]
+        },
+        "ev_g": {
+            "Low": [
+                0.0,
+                0.02,
+                0.17897690471827848
+            ],
+            "Medium": [
+                0.02,
+                0.17897690471827848,
+                0.2592300481894278
+            ],
+            "High": [
+                0.17897690471827848,
+                0.2592300481894278,
+                1.0
+            ]
+        },
+        "n": {
+            "Low": [
+                0.0,
+                0.02,
+                0.12332913595201665
+            ],
+            "Medium": [
+                0.02,
+                0.12332913595201665,
+                0.16376974610223383
+            ],
+            "High": [
+                0.12332913595201665,
+                0.16376974610223383,
+                1.0
+            ]
+        },
+        "i": {
+            "Low": [
+                0.0,
+                0.06745891212723455,
+                0.2854091953557899
+            ],
+            "Medium": [
+                0.06745891212723455,
+                0.2854091953557899,
+                0.5236240796067869
+            ],
+            "High": [
+                0.2854091953557899,
+                0.5236240796067869,
+                1.0
+            ]
+        },
+        "lOCode": {
+            "Low": [
+                0.0,
+                0.02190556062432509,
+                0.055063498888965806
+            ],
+            "Medium": [
+                0.02190556062432509,
+                0.055063498888965806,
+                0.1979975456861226
+            ],
+            "High": [
+                0.055063498888965806,
+                0.1979975456861226,
+                1.0
+            ]
+        },
+        "lOBlank": {
+            "Low": [
+                0.0,
+                0.02,
+                0.04
+            ],
+            "Medium": [
+                0.02,
+                0.04,
+                0.3208192991555273
+            ],
+            "High": [
+                0.04,
+                0.3208192991555273,
+                1.0
+            ]
+        },
+        "locCodeAndComment": {
+            "Low": [
+                0.0,
+                0.05782635057034996,
+                0.2146226442885337
+            ],
+            "Medium": [
+                0.05782635057034996,
+                0.2146226442885337,
+                0.28702133969489085
+            ],
+            "High": [
+                0.2146226442885337,
+                0.28702133969489085,
+                1.0
+            ]
+        }
+    },
+    "fuzzy_rules": [
+        "IF (lOBlank IS Medium) AND (loc IS Medium) AND (v_g IS Medium) THEN (Risk IS Medium) WEIGHT 0.5174",
+        "IF (i IS High) AND (lOBlank IS High) AND (loc IS High) AND (n IS High) THEN (Risk IS Medium) WEIGHT 0.4128",
+        "IF (lOBlank IS Low) AND (lOCode IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.5096",
+        "IF (i IS Medium) AND (lOBlank IS Medium) AND (loc IS Low) AND (n IS Medium) THEN (Risk IS Low) WEIGHT 0.3776",
+        "IF (lOBlank IS Medium) AND (loc IS Low) THEN (Risk IS Low) WEIGHT 0.3815",
+        "IF (ev_g IS High) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS High) WEIGHT 0.4022",
+        "IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.3568",
+        "IF (lOBlank IS Low) AND (lOCode IS Low) AND (locCodeAndComment IS Low) THEN (Risk IS Medium) WEIGHT 0.2275",
+        "IF (lOBlank IS Medium) AND (lOCode IS High) AND (loc IS High) AND (locCodeAndComment IS Low) AND (n IS High) THEN (Risk IS Medium) WEIGHT 0.1677",
+        "IF (lOBlank IS Medium) AND (loc IS Low) THEN (Risk IS High) WEIGHT 0.2714",
+        "IF (ev_g IS High) AND (loc IS High) AND (n IS Low) AND (v_g IS High) THEN (Risk IS High) WEIGHT 0.2137",
+        "IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) AND (v_g IS Medium) THEN (Risk IS Medium) WEIGHT 0.1163",
+        "IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) AND (v_g IS Low) THEN (Risk IS Medium) WEIGHT 0.0819",
+        "IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS High) WEIGHT 0.1324",
+        "IF (ev_g IS Low) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS High) WEIGHT 0.0918",
+        "IF (i IS High) AND (lOBlank IS Medium) AND (loc IS High) AND (locCodeAndComment IS High) THEN (Risk IS High) WEIGHT 0.0959",
+        "IF (ev_g IS High) AND (loc IS High) AND (v_g IS High) THEN (Risk IS Medium) WEIGHT 0.0804",
+        "IF (lOBlank IS Medium) AND (loc IS Low) AND (v_g IS Low) THEN (Risk IS Low) WEIGHT 0.0994",
+        "IF (ev_g IS Low) AND (i IS High) AND (loc IS High) THEN (Risk IS High) WEIGHT 0.0934",
+        "IF (lOBlank IS Medium) AND (lOCode IS High) AND (loc IS Medium) AND (locCodeAndComment IS Low) AND (n IS Medium) THEN (Risk IS Low) WEIGHT 0.0747",
+        "IF (ev_g IS High) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS Medium) WEIGHT 0.0528",
+        "IF (ev_g IS Low) AND (loc IS High) THEN (Risk IS High) WEIGHT 0.0691",
+        "IF (i IS Low) AND (lOBlank IS Medium) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.0572",
+        "IF (lOBlank IS Low) AND (loc IS Medium) AND (n IS Low) AND (v_g IS High) THEN (Risk IS Low) WEIGHT 0.0500",
+        "IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) AND (v_g IS Low) THEN (Risk IS High) WEIGHT 0.0500",
+        "IF (lOBlank IS High) AND (loc IS High) THEN (Risk IS Medium) WEIGHT 0.0500",
+        "IF (lOBlank IS High) AND (loc IS High) THEN (Risk IS High) WEIGHT 0.0500",
+        "IF (lOBlank IS Low) AND (loc IS Medium) AND (n IS Low) AND (v_g IS Medium) THEN (Risk IS High) WEIGHT 0.0500",
+        "IF (lOBlank IS Low) AND (lOCode IS Medium) AND (loc IS Medium) AND (n IS Medium) THEN (Risk IS Medium) WEIGHT 0.0500",
+        "IF (ev_g IS Low) AND (i IS Low) AND (loc IS High) AND (v_g IS Medium) THEN (Risk IS Medium) WEIGHT 0.0500",
+        "IF (loc IS Medium) THEN (Risk IS High) WEIGHT 0.0500",
+        "IF (ev_g IS Low) AND (i IS High) AND (loc IS High) AND (v_g IS Low) THEN (Risk IS Medium) WEIGHT 0.0500",
+        "IF (lOBlank IS High) AND (lOCode IS Medium) AND (loc IS Medium) AND (locCodeAndComment IS Low) THEN (Risk IS Low) WEIGHT 0.0500",
+        "IF (ev_g IS Low) AND (i IS Low) AND (loc IS High) AND (v_g IS High) THEN (Risk IS Low) WEIGHT 0.0500",
+        "IF (ev_g IS Low) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS Low) WEIGHT 0.0500",
+        "IF (i IS Medium) AND (lOBlank IS Medium) AND (loc IS Medium) AND (locCodeAndComment IS High) THEN (Risk IS Low) WEIGHT 0.0500"
+    ],
+    "final_test_metrics": {
+        "threshold": 0.49,
+        "accuracy": 0.6321931589537223,
+        "balanced_accuracy": 0.6284739712873469,
+        "precision": 0.5845195729537367,
+        "recall": 0.595108695652174,
+        "f1_score": 0.5897666068222621,
+        "mcc": 0.2565159074080084,
+        "specificity": 0.6618392469225199,
+        "sensitivity": 0.595108695652174,
+        "roc_auc": 0.6711562982086076,
+        "pr_auc": 0.5804206487421093,
+        "valid_samples": 2485,
+        "invalid_samples": 0,
+        "true_negatives": 914,
+        "false_positives": 467,
+        "false_negatives": 447,
+        "true_positives": 657
+    },
+    "confusion_matrix": {
+        "TN": 914,
+        "FP": 467,
+        "FN": 447,
+        "TP": 657
+    }
+}

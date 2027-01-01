@@ -1,0 +1,86 @@
+================================================================================
+PHASE 5 - GA MEMBERSHIP FUNCTION OPTIMIZATION
+================================================================================
+
+Architecture:
+Phase 4 Mamdani Fuzzy System (Frozen Rules)
+        ↓
+GA Optimization of Interior Anchor Points
+        ↓
+Validation MCC Fitness
+        ↓
+Final Test Evaluation
+
+[STEP 1] Loading data...
+✓ X_train: (9939, 8)
+✓ X_test:  (2485, 8)
+✓ Features: ['loc', 'v_g', 'ev_g', 'n', 'i', 'lOCode', 'lOBlank', 'locCodeAndComment']
+✓ Train class distribution: {0: 5522, 1: 4417}
+✓ Test class distribution: {0: 1381, 1: 1104}
+
+[STEP 2] Splitting Train into GA-train / Validation...
+✓ GA-train: (7951, 8)
+✓ Validation: (1988, 8)
+✓ Validation class distribution: {0: 1105, 1: 883}
+
+[STEP 3] Loading CART model...
+✓ CART model loaded
+✓ Tree depth: 7
+✓ Tree leaves: 40
+
+[STEP 4] Building baseline MFs and frozen rule base...
+✓ Raw CART leaf rules: 40
+✓ Merged duplicate rules: 4
+✓ Frozen rules: 36
+
+Baseline Membership Functions:
+
+  loc:
+    Low    = (0.0, 0.03328726917853053, 0.08394648015506521)
+    Medium = (0.03328726917853053, 0.08394648015506521, 0.2303394583311112)
+    High   = (0.08394648015506521, 0.2303394583311112, 1.0)
+
+  v_g:
+    Low    = (0.0, 0.023559505048279555, 0.052405658894433355)
+    Medium = (0.023559505048279555, 0.052405658894433355, 0.19716221953813845)
+    High   = (0.052405658894433355, 0.19716221953813845, 1.0000000000000002)
+
+  ev_g:
+    Low    = (0.0, 0.02, 0.04)
+    Medium = (0.02, 0.04, 0.1326842620037496)
+    High   = (0.04, 0.1326842620037496, 1.0)
+
+  n:
+    Low    = (0.0, 0.02, 0.04395666735194558)
+    Medium = (0.02, 0.04395666735194558, 0.17223153332701516)
+    High   = (0.04395666735194558, 0.17223153332701516, 1.0)
+
+  i:
+    Low    = (0.0, 0.06995341090848581, 0.14329941588794354)
+    Medium = (0.06995341090848581, 0.14329941588794354, 0.27217994465048867)
+    High   = (0.14329941588794354, 0.27217994465048867, 1.0)
+
+  lOCode:
+    Low    = (0.0, 0.0415398786775171, 0.0805773546544549)
+    Medium = (0.0415398786775171, 0.0805773546544549, 0.17713561408164427)
+    High   = (0.0805773546544549, 0.17713561408164427, 1.0)
+
+  lOBlank:
+    Low    = (0.0, 0.02, 0.0681397676129232)
+    Medium = (0.02, 0.0681397676129232, 0.19882893477651203)
+    High   = (0.0681397676129232, 0.19882893477651203, 1.0)
+
+  locCodeAndComment:
+    Low    = (0.0, 0.03198406286537647, 0.051984062865376476)
+    Medium = (0.03198406286537647, 0.051984062865376476, 0.07198406286537648)
+    High   = (0.051984062865376476, 0.07198406286537648, 1.0)
+
+[STEP 5] Setting up GA...
+✓ Genes per feature: 3 (x1, x2, x3 interior anchors)
+✓ Total genes: 24
+✓ Population size: 20
+✓ Generations: 30
+✓ Fitness: Validation MCC
+✓ Search subdivisions: 100
+
+[STEP 6] Running GA (population=20, generations=30)...

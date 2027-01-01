@@ -1,0 +1,26 @@
+================================================================================
+C4.5 DECISION TREE FROM SCRATCH - V5
+================================================================================
+
+V5 fixes:
+  FIX A: candidate thresholds no longer restricted to class-change boundaries
+  FIX B: wider max_depth / smaller min_samples_leaf
+  FIX C: threshold search enforces specificity floor >= 0.30
+
+[STEP 1] Loading data...
+✓ Using: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/data/processed/X_train_selected_ga.csv
+✓ X_train: (9939, 9)
+✓ X_test:  (2485, 9)
+✓ Features: ['loc', 'v(g)', 'ev(g)', 'n', 'i', 'b', 'lOCode', 'lOBlank', 'locCodeAndComment']
+✓ y_train: {0: 5522, 1: 4417}
+✓ y_test:  {0: 1381, 1: 1104}
+
+[STEP 2] C4.5 Hyperparameter Optimization
+--------------------------------------------------------------------------------
+Parameter Grid:
+  max_depth: [7, 8, 9]
+  min_samples_split: [10, 15]
+  min_samples_leaf: [3, 5]
+  confidence_factor: [0.25]
+Total combinations: 12
+Total model fits: 60

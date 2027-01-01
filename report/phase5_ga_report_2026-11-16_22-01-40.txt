@@ -1,0 +1,259 @@
+================================================================================
+PHASE 5 - GA MEMBERSHIP FUNCTION OPTIMIZATION
+================================================================================
+
+Architecture:
+Phase 4 Mamdani Fuzzy System (Frozen Rules)
+        ↓
+GA Optimization of Interior Anchor Points
+        ↓
+Validation MCC Fitness
+        ↓
+Final Test Evaluation
+
+[STEP 1] Loading data...
+✓ X_train: (9939, 8)
+✓ X_test:  (2485, 8)
+✓ Features: ['loc', 'v_g', 'ev_g', 'n', 'i', 'lOCode', 'lOBlank', 'locCodeAndComment']
+✓ Train class distribution: {0: 5522, 1: 4417}
+✓ Test class distribution: {0: 1381, 1: 1104}
+
+[STEP 2] Splitting Train into GA-train / Validation...
+✓ GA-train: (7951, 8)
+✓ Validation: (1988, 8)
+✓ Validation class distribution: {0: 1105, 1: 883}
+
+[STEP 3] Loading CART model...
+✓ CART model loaded
+✓ Tree depth: 7
+✓ Tree leaves: 40
+
+[STEP 4] Building baseline MFs and frozen rule base...
+✓ Raw CART leaf rules: 40
+✓ Merged duplicate rules: 4
+✓ Frozen rules: 36
+
+Baseline Membership Functions:
+
+  loc:
+    Low    = (0.0, 0.03328726917853053, 0.08394648015506521)
+    Medium = (0.03328726917853053, 0.08394648015506521, 0.2303394583311112)
+    High   = (0.08394648015506521, 0.2303394583311112, 1.0)
+
+  v_g:
+    Low    = (0.0, 0.023559505048279555, 0.052405658894433355)
+    Medium = (0.023559505048279555, 0.052405658894433355, 0.19716221953813845)
+    High   = (0.052405658894433355, 0.19716221953813845, 1.0000000000000002)
+
+  ev_g:
+    Low    = (0.0, 0.02, 0.04)
+    Medium = (0.02, 0.04, 0.1326842620037496)
+    High   = (0.04, 0.1326842620037496, 1.0)
+
+  n:
+    Low    = (0.0, 0.02, 0.04395666735194558)
+    Medium = (0.02, 0.04395666735194558, 0.17223153332701516)
+    High   = (0.04395666735194558, 0.17223153332701516, 1.0)
+
+  i:
+    Low    = (0.0, 0.06995341090848581, 0.14329941588794354)
+    Medium = (0.06995341090848581, 0.14329941588794354, 0.27217994465048867)
+    High   = (0.14329941588794354, 0.27217994465048867, 1.0)
+
+  lOCode:
+    Low    = (0.0, 0.0415398786775171, 0.0805773546544549)
+    Medium = (0.0415398786775171, 0.0805773546544549, 0.17713561408164427)
+    High   = (0.0805773546544549, 0.17713561408164427, 1.0)
+
+  lOBlank:
+    Low    = (0.0, 0.02, 0.0681397676129232)
+    Medium = (0.02, 0.0681397676129232, 0.19882893477651203)
+    High   = (0.0681397676129232, 0.19882893477651203, 1.0)
+
+  locCodeAndComment:
+    Low    = (0.0, 0.03198406286537647, 0.051984062865376476)
+    Medium = (0.03198406286537647, 0.051984062865376476, 0.07198406286537648)
+    High   = (0.051984062865376476, 0.07198406286537648, 1.0)
+
+[STEP 5] Setting up GA...
+✓ Genes per feature: 3 (x1, x2, x3 interior anchors)
+✓ Total genes: 24
+✓ Population size: 20
+✓ Generations: 30
+✓ Fitness: Validation MCC
+✓ Search subdivisions: 100
+
+[STEP 6] Running GA (population=20, generations=30)...
+
+✓ Best validation MCC: 0.2944
+
+GA Fitness History (best MCC per generation):
+  Gen   1: 0.2639
+  Gen   2: 0.2639
+  Gen   3: 0.2639
+  Gen   4: 0.2723
+  Gen   5: 0.2724
+  Gen   6: 0.2731
+  Gen   7: 0.2767
+  Gen   8: 0.2784
+  Gen   9: 0.2784
+  Gen  10: 0.2784
+  Gen  11: 0.2784
+  Gen  12: 0.2789
+  Gen  13: 0.2804
+  Gen  14: 0.2818
+  Gen  15: 0.2835
+  Gen  16: 0.2860
+  Gen  17: 0.2878
+  Gen  18: 0.2916
+  Gen  19: 0.2916
+  Gen  20: 0.2925
+  Gen  21: 0.2925
+  Gen  22: 0.2936
+  Gen  23: 0.2936
+  Gen  24: 0.2936
+  Gen  25: 0.2936
+  Gen  26: 0.2936
+  Gen  27: 0.2936
+  Gen  28: 0.2936
+  Gen  29: 0.2944
+  Gen  30: 0.2944
+  Gen  31: 0.2944
+
+[STEP 6.5] Finding optimal threshold on Validation set...
+
+Threshold Sweep on Validation (MCC):
+  threshold=0.30  MCC=0.0000
+  threshold=0.31  MCC=0.0000
+  threshold=0.32  MCC=0.0000
+  threshold=0.33  MCC=0.0000
+  threshold=0.34  MCC=0.0000
+  threshold=0.35  MCC=0.0000
+  threshold=0.36  MCC=0.0284
+  threshold=0.37  MCC=0.0348
+  threshold=0.38  MCC=0.1539
+  threshold=0.39  MCC=0.1755
+  threshold=0.40  MCC=0.2030
+  threshold=0.41  MCC=0.2020
+  threshold=0.42  MCC=0.1985
+  threshold=0.43  MCC=0.1970
+  threshold=0.44  MCC=0.1979
+  threshold=0.45  MCC=0.1967
+  threshold=0.46  MCC=0.2784
+  threshold=0.47  MCC=0.2851
+  threshold=0.48  MCC=0.2861
+  threshold=0.49  MCC=0.2939 ← BEST
+  threshold=0.50  MCC=0.2905
+  threshold=0.51  MCC=0.1873
+  threshold=0.52  MCC=0.1702
+  threshold=0.53  MCC=0.1386
+  threshold=0.54  MCC=0.1226
+  threshold=0.55  MCC=0.0583
+  threshold=0.56  MCC=0.0416
+  threshold=0.57  MCC=0.0208
+  threshold=0.58  MCC=0.0142
+  threshold=0.59  MCC=-0.0131
+  threshold=0.60  MCC=-0.0154
+  threshold=0.61  MCC=-0.0330
+  threshold=0.62  MCC=-0.0358
+  threshold=0.63  MCC=-0.0280
+  threshold=0.64  MCC=-0.0223
+  threshold=0.65  MCC=-0.0349
+  threshold=0.66  MCC=-0.0123
+  threshold=0.67  MCC=-0.0123
+  threshold=0.68  MCC=-0.0045
+  threshold=0.69  MCC=-0.0045
+  threshold=0.70  MCC=0.0050
+
+✓ Optimal threshold: 0.49
+✓ Validation MCC at optimal threshold: 0.2939
+  (GA fitness was at threshold=0.50, MCC=0.2944)
+
+[STEP 7] Final evaluation on Test set...
+
+Optimized Membership Functions:
+
+  loc:
+    Low    = (0.0, 0.07020229579540783, 0.09493371052252876)
+    Medium = (0.07020229579540783, 0.09493371052252876, 0.3244394741439174)
+    High   = (0.09493371052252876, 0.3244394741439174, 1.0)
+
+  v_g:
+    Low    = (0.0, 0.020000000000000004, 0.04000000000000001)
+    Medium = (0.020000000000000004, 0.04000000000000001, 0.08782024079634433)
+    High   = (0.04000000000000001, 0.08782024079634433, 1.0000000000000002)
+
+  ev_g:
+    Low    = (0.0, 0.02, 0.17897690471827848)
+    Medium = (0.02, 0.17897690471827848, 0.2592300481894278)
+    High   = (0.17897690471827848, 0.2592300481894278, 1.0)
+
+  n:
+    Low    = (0.0, 0.02, 0.12332913595201665)
+    Medium = (0.02, 0.12332913595201665, 0.16376974610223383)
+    High   = (0.12332913595201665, 0.16376974610223383, 1.0)
+
+  i:
+    Low    = (0.0, 0.06745891212723455, 0.2854091953557899)
+    Medium = (0.06745891212723455, 0.2854091953557899, 0.5236240796067869)
+    High   = (0.2854091953557899, 0.5236240796067869, 1.0)
+
+  lOCode:
+    Low    = (0.0, 0.02190556062432509, 0.055063498888965806)
+    Medium = (0.02190556062432509, 0.055063498888965806, 0.1979975456861226)
+    High   = (0.055063498888965806, 0.1979975456861226, 1.0)
+
+  lOBlank:
+    Low    = (0.0, 0.02, 0.04)
+    Medium = (0.02, 0.04, 0.3208192991555273)
+    High   = (0.04, 0.3208192991555273, 1.0)
+
+  locCodeAndComment:
+    Low    = (0.0, 0.05782635057034996, 0.2146226442885337)
+    Medium = (0.05782635057034996, 0.2146226442885337, 0.28702133969489085)
+    High   = (0.2146226442885337, 0.28702133969489085, 1.0)
+
+================================================================================
+PHASE 5 GA — FINAL TEST RESULTS
+================================================================================
+Threshold:           0.49
+Accuracy:            0.6322
+Balanced Accuracy:   0.6285
+Precision:           0.5845
+Recall/Sensitivity:  0.5951
+Specificity:         0.6618
+F1-Score:            0.5898
+MCC:                 0.2565
+ROC-AUC:             0.6712
+PR-AUC:              0.5804
+Valid predictions:   2485
+Invalid predictions: 0
+
+Confusion Matrix:
+TN=914, FP=467, FN=447, TP=657
+
+[STEP 8] Saving results...
+✓ JSON report: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase5_ga_results_2026-11-16_22-01-40.json
+✓ Rules TXT: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/phase5_mamdani_rules_2026-11-16_22-01-40.txt
+✓ Rules CSV: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase5_fuzzy_rules_2026-11-16_22-01-40.csv
+
+================================================================================
+PHASE 5 GA COMPLETED
+================================================================================
+Features:              8
+Genes:                 24
+Population:            20
+Generations:           30
+Frozen rules:          36
+Best validation MCC:   0.2944  (GA fitness @ thresh=0.50)
+Optimal threshold:     0.49  (from validation sweep)
+Val MCC @ opt thresh:  0.2939
+Test F1-Score:         0.5898
+Test MCC:              0.2565
+Test ROC-AUC:          0.6712
+
+Report TXT:  /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase5_ga_report_2026-11-16_22-01-40.txt
+JSON:        /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase5_ga_results_2026-11-16_22-01-40.json
+Rules TXT:   /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/phase5_mamdani_rules_2026-11-16_22-01-40.txt
+Rules CSV:   /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase5_fuzzy_rules_2026-11-16_22-01-40.csv
+================================================================================

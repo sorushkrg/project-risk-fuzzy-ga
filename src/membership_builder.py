@@ -31,6 +31,15 @@ CART_WEIGHT = 0.25
 # برای اینکه threshold نامرتبط روی anchor اثر نگذارد.
 MAX_THRESHOLD_DISTANCE_RATIO = 0.15
 
+# ✅ اصلاح باگ ۱: ضریب گسترش shoulder MFها به خارج از بازه داده
+# برای اینکه مقادیر خارج از [vmin, vmax] عضویت صفر نگیرند.
+SHOULDER_EXTENSION_FACTOR = 100.0
+
+# پارامترهای output variable (defect_risk) برای Mamdani
+# بازه خروجی [0, 1] است
+OUTPUT_VARIABLE_NAME = "defect_risk"
+OUTPUT_UNIVERSE = (0.0, 1.0)
+
 
 # =========================================================
 # INTERNAL HELPERS
@@ -117,8 +126,6 @@ def _validate_anchor_order(points):
             np.diff(points) > 0
         )
     )
-
-
 
 
 def _validate_anchor_geometry(
@@ -1079,6 +1086,13 @@ def calculate_mf_parameters(
         High   = (x2,x3,x4)
 
     این تابع فقط initialization را انجام می‌دهد.
+
+    ✅ اصلاح باگ ۳: علاوه بر mfs_params، feature_bounds
+    هم برگردانده می‌شود تا فاز ۵ GA نیازی به محاسبه
+    مجدد نداشته باشد.
+
+    خروجی:
+        (mfs_params, feature_bounds)
     """
 
     if X_train is None:
@@ -1144,10 +1158,12 @@ def calculate_mf_parameters(
             vmax
         )
 
-
-
         # -------------------------------------------------
-        # Constant feature
+        # ✅ اصلاح باگ ۵: Constant feature
+        # در نسخه قبلی هر سه MF یکسان بودند که
+        # در get_mf_anchors منجر به x1=x2=x3=vmin
+        # و شکست _validate_anchor_geometry می‌شد.
+        # اکنون سه MF مجزا با فاصله کافی ساخته می‌شوند.
         # -------------------------------------------------
 
         if np.isclose(
@@ -1157,19 +1173,17 @@ def calculate_mf_parameters(
 
             eps = max(
                 MIN_EPS,
-                abs(vmin) * EPS_RATIO
+                abs(vmin) * EPS_RATIO,
+                1e-4
             )
 
-            # برای feature ثابت، هر سه MF تقریباً
-            # روی همان نقطه متمرکز هستند.
-            # این مورد در feature selection نباید
-            # معمولاً رخ دهد.
+            # x0 < x1 < x2 < x3 < x4 با فاصله کافی
             mfs_params[feature] = {
 
                 "Low": (
+                    vmin - 2.0 * eps,
                     vmin - eps,
-                    vmin,
-                    vmin + eps
+                    vmin
                 ),
 
                 "Medium": (
@@ -1179,11 +1193,17 @@ def calculate_mf_parameters(
                 ),
 
                 "High": (
-                    vmin - eps,
                     vmin,
-                    vmin + eps
+                    vmin + eps,
+                    vmin + 2.0 * eps
                 )
             }
+
+            # feature_bounds را هم با مقادیر واقعی آپدیت می‌کنیم
+            feature_bounds[feature] = (
+                vmin - 2.0 * eps,
+                vmin + 2.0 * eps
+            )
 
             continue
 
@@ -1253,7 +1273,8 @@ def calculate_mf_parameters(
         mfs_params
     )
 
-    return mfs_params
+    # ✅ اصلاح باگ ۳: feature_bounds هم برگردانده می‌شود
+    return mfs_params, feature_bounds
 
 
 # =========================================================
@@ -1265,6 +1286,12 @@ def validate_mf_parameters(
 ):
     """
     اعتبارسنجی Membership Functionها.
+
+    ✅ اصلاح باگ ۴: علاوه بر بررسی a <= b <= c،
+    consistency مشترک بین MFها هم چک می‌شود:
+
+        Low.b  == Medium.a   (x1 مشترک)
+        Medium.b == High.a   (x2 مشترک)
     """
 
     if not isinstance(
@@ -1330,6 +1357,31 @@ def validate_mf_parameters(
                     f"{params}"
                 )
 
+        # -------------------------------------------------
+        # ✅ اصلاح باگ ۴: بررسی consistency مشترک
+        # Low.b باید برابر Medium.a باشد (x1 مشترک)
+        # Medium.b باید برابر High.a باشد (x2 مشترک)
+        # -------------------------------------------------
+
+        low_b   = float(terms["Low"][1])
+        med_a   = float(terms["Medium"][0])
+        med_b   = float(terms["Medium"][1])
+        high_a  = float(terms["High"][0])
+
+        if not np.isclose(low_b, med_a):
+            raise ValueError(
+                f"Shared anchor mismatch for '{feature}': "
+                f"Low.b={low_b:.8f} != Medium.a={med_a:.8f}. "
+                f"These must be equal (x1 shared anchor)."
+            )
+
+        if not np.isclose(med_b, high_a):
+            raise ValueError(
+                f"Shared anchor mismatch for '{feature}': "
+                f"Medium.b={med_b:.8f} != High.a={high_a:.8f}. "
+                f"These must be equal (x2 shared anchor)."
+            )
+
     return True
 
 
@@ -1342,16 +1394,19 @@ def build_simpful_variables(
     mfs_params
 ):
     """
-    ساخت LinguisticVariableهای Simpful.
+    ساخت LinguisticVariableهای Simpful برای ورودی‌های Mamdani.
 
-    این Membership Functionها برای
-    ورودی‌های سیستم Mamdani استفاده می‌شوند.
+    ✅ اصلاح باگ ۱: Left shoulder و Right shoulder
+    با SHOULDER_EXTENSION_FACTOR به خارج از [vmin, vmax]
+    گسترش می‌یابند تا مقادیر out-of-range عضویت صفر نگیرند.
 
-    نکته:
-        Low و High به‌صورت shoulder (ذوزنقه) ساخته می‌شوند
-        تا در انتهای بازه (vmin و vmax) عضویت به‌جای صفر،
-        برابر ۱ باشد و partition درستی (sum=1) حفظ شود.
-        Medium همچنان مثلثی باقی می‌ماند.
+    قبلاً:
+        TrapezoidFuzzySet(low_a, low_a, low_b, low_c)
+        → برای x < low_a=vmin، عضویت = 0 ❌
+
+    اکنون:
+        TrapezoidFuzzySet(low_a - big, low_a - big, low_b, low_c)
+        → برای x < low_a، عضویت = 1 ✓
     """
 
     validate_mf_parameters(
@@ -1376,10 +1431,28 @@ def build_simpful_variables(
             terms["High"]
         )
 
-        # Left shoulder: flat=1 از low_a تا low_b، سپس افت تا low_c
+        # -------------------------------------------------
+        # ✅ اصلاح باگ ۱: محاسبه گسترش shoulder
+        # -------------------------------------------------
+
+        data_range = max(
+            abs(high_c - low_a),
+            MIN_EPS
+        )
+
+        big = max(
+            data_range * SHOULDER_EXTENSION_FACTOR,
+            1.0
+        )
+
+        universe_min = low_a - big
+        universe_max = high_c + big
+
+        # Left shoulder:
+        # از -∞ (تقریبی) تا low_b ثابت=1، سپس افت تا low_c
         fs_low = TrapezoidFuzzySet(
-            low_a,
-            low_a,
+            universe_min,
+            universe_min,
             low_b,
             low_c,
             term="Low"
@@ -1392,12 +1465,13 @@ def build_simpful_variables(
             term="Medium"
         )
 
-        # Right shoulder: افزایش تا high_b، سپس flat=1 تا high_c
+        # Right shoulder:
+        # از high_a صعود، از high_b تا +∞ (تقریبی) ثابت=1
         fs_high = TrapezoidFuzzySet(
             high_a,
             high_b,
-            high_c,
-            high_c,
+            universe_max,
+            universe_max,
             term="High"
         )
 
@@ -1408,11 +1482,86 @@ def build_simpful_variables(
                     fs_medium,
                     fs_high
                 ],
-                concept=feature
+                concept=feature,
+                universe_of_discourse=[
+                    universe_min,
+                    universe_max
+                ]
             )
         )
 
     return linguistic_vars
+
+
+# =========================================================
+# ✅ اضافه شده برای فاز ۴: OUTPUT VARIABLE (defect_risk)
+# =========================================================
+
+def build_output_variable():
+    """
+    ساخت LinguisticVariable خروجی برای سیستم Mamdani.
+
+    متغیر خروجی: defect_risk
+    بازه: [0.0, 1.0]
+
+    MFها:
+        Low    = Trapezoid(−ext, −ext, 0.25, 0.50)
+        Medium = Triangle (0.25, 0.50, 0.75)
+        High   = Trapezoid(0.50, 0.75, 1+ext, 1+ext)
+
+    این تابع مستقل از mfs_params است و همیشه
+    همان output variable ثابت را می‌سازد.
+    """
+
+    out_min, out_max = OUTPUT_UNIVERSE
+
+    # گسترش shoulder برای خروجی
+    big = 10.0
+
+    universe_min = out_min - big
+    universe_max = out_max + big
+
+    # Low: shoulder چپ — تا 0.25 ثابت=1، افت تا 0.50
+    fs_low = TrapezoidFuzzySet(
+        universe_min,
+        universe_min,
+        0.25,
+        0.50,
+        term="Low"
+    )
+
+    # Medium: مثلث — اوج در 0.50
+    fs_medium = TriangleFuzzySet(
+        0.25,
+        0.50,
+        0.75,
+        term="Medium"
+    )
+
+    # High: shoulder راست — از 0.50 صعود، از 0.75 ثابت=1
+    fs_high = TrapezoidFuzzySet(
+        0.50,
+        0.75,
+        universe_max,
+        universe_max,
+        term="High"
+    )
+
+    output_var = LinguisticVariable(
+        [
+            fs_low,
+            fs_medium,
+            fs_high
+        ],
+        concept=OUTPUT_VARIABLE_NAME,
+        universe_of_discourse=[
+            universe_min,
+            universe_max
+        ]
+    )
+
+    return output_var
+
 
 # =========================================================
 # GET FIVE ANCHORS
@@ -1605,7 +1754,9 @@ def build_mfs_from_anchors(
             )
 
         # -----------------------------------------------------
-        # Force boundary anchors to actual bounds
+        # ✅ اصلاح باگ ۲ (بخشی از آن اینجاست):
+        # Force boundary anchors BEFORE validation
+        # تا GA که x0/x4 را mutate کرده crash نکند.
         # -----------------------------------------------------
 
         points[0] = vmin
@@ -1719,6 +1870,10 @@ def unflatten_mf_parameters(
 ):
     """
     تبدیل chromosome به MF parameters.
+
+    ✅ اصلاح باگ ۲: قبل از validation،
+    boundary anchorها (x0, x4) به vmin/vmax
+    fix می‌شوند تا mutation GA باعث crash نشود.
     """
 
     chromosome = np.asarray(
@@ -1768,6 +1923,15 @@ def unflatten_mf_parameters(
             feature_bounds[feature]
         )
 
+        # -------------------------------------------------
+        # ✅ اصلاح باگ ۲: ابتدا boundary را fix کن،
+        # سپس validate کن — نه برعکس.
+        # GA ممکن است x0/x4 را mutate کرده باشد.
+        # -------------------------------------------------
+
+        points[0] = vmin
+        points[4] = vmax
+
         eps = _safe_eps(
             vmin,
             vmax
@@ -1810,9 +1974,12 @@ def is_valid_chromosome(
     شروط اعتبار:
         1. طول صحیح
         2. finite بودن
-        3. قرارگیری anchorها داخل bounds
+        3. قرارگیری anchorهای داخلی (x1,x2,x3) داخل bounds
         4. ترتیب صحیح
         5. حداقل فاصله بین anchorها
+
+    نکته: x0 و x4 نادیده گرفته می‌شوند زیرا
+    unflatten_mf_parameters آن‌ها را fix می‌کند.
     """
 
     try:
@@ -1848,7 +2015,12 @@ def is_valid_chromosome(
 
             points = chromosome[
                 index:index + 5
-            ]
+            ].copy()
+
+            # ✅ همان‌طور که unflatten عمل می‌کند،
+            # boundary را fix کن سپس validate کن
+            points[0] = vmin
+            points[4] = vmax
 
             eps = _safe_eps(
                 vmin,

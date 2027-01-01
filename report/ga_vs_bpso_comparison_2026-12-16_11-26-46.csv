@@ -1,0 +1,7 @@
+Metric,BPSO,GA
+Number of Features Selected,8,9
+Feature Reduction (%),61.9%,57.1%
+Best Fitness (F1-based),0.6525,0.6520
+Training Samples,9939,9939
+Test Samples,2485,2485
+Search Steps,76 Iterations,37 Generations

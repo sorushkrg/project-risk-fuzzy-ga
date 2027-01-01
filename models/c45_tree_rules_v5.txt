@@ -1,0 +1,178 @@
+loc <= 0.106064 (InformationGain=0.061241, GainRatio=0.062356, SplitInfo=0.982120)
+    lOBlank <= 0.045515 (InformationGain=0.024938, GainRatio=0.025068, SplitInfo=0.994800)
+        v(g) <= 0.567308 (InformationGain=0.003191, GainRatio=0.167611, SplitInfo=0.019039)
+            ev(g) <= 0.390625 (InformationGain=0.002027, GainRatio=0.053342, SplitInfo=0.037993)
+                n <= 0.008726 (InformationGain=0.021818, GainRatio=0.028350, SplitInfo=0.769596)
+                    lOCode <= 0.014148 (InformationGain=0.019997, GainRatio=0.125753, SplitInfo=0.159019)
+                        b <= 0.003442 (InformationGain=0.008223, GainRatio=0.082874, SplitInfo=0.099229)
+                            LEAF class=0 samples=681 probabilities={0: 0.604993, 1: 0.395007}
+                        b > 0.003442 (InformationGain=0.008223, GainRatio=0.082874, SplitInfo=0.099229)
+                            LEAF class=1 samples=8 probabilities={0: 0.125, 1: 0.875}
+                    lOCode > 0.014148 (InformationGain=0.019997, GainRatio=0.125753, SplitInfo=0.159019)
+                        LEAF class=0 samples=18 probabilities={0: 1.0, 1: 0.0}
+                n > 0.008726 (InformationGain=0.021818, GainRatio=0.028350, SplitInfo=0.769596)
+                    i <= 0.056232 (InformationGain=0.009710, GainRatio=0.031263, SplitInfo=0.310600)
+                        n <= 0.011916 (InformationGain=0.083810, GainRatio=0.099016, SplitInfo=0.846436)
+                            b <= 0.003906 (InformationGain=0.242490, GainRatio=0.264654, SplitInfo=0.916253)
+                                LEAF class=0 samples=27 probabilities={0: 0.962963, 1: 0.037037}
+                            b > 0.003906 (InformationGain=0.242490, GainRatio=0.264654, SplitInfo=0.916253)
+                                loc <= 0.005683 (InformationGain=0.194822, GainRatio=0.202083, SplitInfo=0.964068)
+                                    LEAF class=1 samples=7 probabilities={0: 0.285714, 1: 0.714286}
+                                loc > 0.005683 (InformationGain=0.194822, GainRatio=0.202083, SplitInfo=0.964068)
+                                    LEAF class=0 samples=5 probabilities={0: 0.8, 1: 0.2}
+                        n > 0.011916 (InformationGain=0.083810, GainRatio=0.099016, SplitInfo=0.846436)
+                            LEAF class=0 samples=108 probabilities={0: 0.990741, 1: 0.009259}
+                    i > 0.056232 (InformationGain=0.009710, GainRatio=0.031263, SplitInfo=0.310600)
+                        lOBlank <= 0.022830 (InformationGain=0.021523, GainRatio=0.022265, SplitInfo=0.966697)
+                            lOBlank <= 0.022255 (InformationGain=0.031300, GainRatio=0.031674, SplitInfo=0.988192)
+                                lOBlank <= 0.000008 (InformationGain=0.216371, GainRatio=0.436339, SplitInfo=0.495877)
+                                    LEAF class=0 samples=570 probabilities={0: 0.826316, 1: 0.173684}
+                                lOBlank > 0.000008 (InformationGain=0.216371, GainRatio=0.436339, SplitInfo=0.495877)
+                                    LEAF class=1 samples=58 probabilities={0: 0.0, 1: 1.0}
+                            lOBlank > 0.022255 (InformationGain=0.031300, GainRatio=0.031674, SplitInfo=0.988192)
+                                LEAF class=0 samples=841 probabilities={0: 0.896552, 1: 0.103448}
+                        lOBlank > 0.022830 (InformationGain=0.021523, GainRatio=0.022265, SplitInfo=0.966697)
+                            lOBlank <= 0.045212 (InformationGain=0.220396, GainRatio=0.395380, SplitInfo=0.557428)
+                                LEAF class=1 samples=103 probabilities={0: 0.0, 1: 1.0}
+                            lOBlank > 0.045212 (InformationGain=0.220396, GainRatio=0.395380, SplitInfo=0.557428)
+                                LEAF class=0 samples=817 probabilities={0: 0.780906, 1: 0.219094}
+            ev(g) > 0.390625 (InformationGain=0.002027, GainRatio=0.053342, SplitInfo=0.037993)
+                LEAF class=0 samples=14 probabilities={0: 1.0, 1: 0.0}
+        v(g) > 0.567308 (InformationGain=0.003191, GainRatio=0.167611, SplitInfo=0.019039)
+            LEAF class=1 samples=5 probabilities={0: 0.0, 1: 1.0}
+    lOBlank > 0.045515 (InformationGain=0.024938, GainRatio=0.025068, SplitInfo=0.994800)
+        lOBlank <= 0.068014 (InformationGain=0.078606, GainRatio=0.216426, SplitInfo=0.363198)
+            LEAF class=1 samples=162 probabilities={0: 0.0, 1: 1.0}
+        lOBlank > 0.068014 (InformationGain=0.078606, GainRatio=0.216426, SplitInfo=0.363198)
+            lOBlank <= 0.068218 (InformationGain=0.043200, GainRatio=0.049958, SplitInfo=0.864719)
+                i <= 0.324288 (InformationGain=0.011245, GainRatio=0.062970, SplitInfo=0.178580)
+                    lOCode <= 0.118113 (InformationGain=0.011356, GainRatio=0.064669, SplitInfo=0.175605)
+                        n <= 0.119550 (InformationGain=0.006842, GainRatio=0.070557, SplitInfo=0.096976)
+                            i <= 0.053265 (InformationGain=0.008895, GainRatio=0.061587, SplitInfo=0.144424)
+                                LEAF class=0 samples=15 probabilities={0: 1.0, 1: 0.0}
+                            i > 0.053265 (InformationGain=0.008895, GainRatio=0.061587, SplitInfo=0.144424)
+                                i <= 0.056562 (InformationGain=0.017854, GainRatio=0.126641, SplitInfo=0.140977)
+                                    LEAF class=1 samples=12 probabilities={0: 0.25, 1: 0.75}
+                                i > 0.056562 (InformationGain=0.017854, GainRatio=0.126641, SplitInfo=0.140977)
+                                    LEAF class=0 samples=666 probabilities={0: 0.788288, 1: 0.211712}
+                        n > 0.119550 (InformationGain=0.006842, GainRatio=0.070557, SplitInfo=0.096976)
+                            LEAF class=1 samples=8 probabilities={0: 0.375, 1: 0.625}
+                    lOCode > 0.118113 (InformationGain=0.011356, GainRatio=0.064669, SplitInfo=0.175605)
+                        LEAF class=0 samples=20 probabilities={0: 1.0, 1: 0.0}
+                i > 0.324288 (InformationGain=0.011245, GainRatio=0.062970, SplitInfo=0.178580)
+                    LEAF class=0 samples=21 probabilities={0: 1.0, 1: 0.0}
+            lOBlank > 0.068218 (InformationGain=0.043200, GainRatio=0.049958, SplitInfo=0.864719)
+                lOBlank <= 0.090843 (InformationGain=0.116907, GainRatio=0.232706, SplitInfo=0.502378)
+                    LEAF class=1 samples=172 probabilities={0: 0.0, 1: 1.0}
+                lOBlank > 0.090843 (InformationGain=0.116907, GainRatio=0.232706, SplitInfo=0.502378)
+                    ev(g) <= 0.296875 (InformationGain=0.002504, GainRatio=0.087539, SplitInfo=0.028607)
+                        v(g) <= 0.000858 (InformationGain=0.028333, GainRatio=0.057176, SplitInfo=0.495544)
+                            locCodeAndComment <= 0.375000 (InformationGain=0.053834, GainRatio=0.206149, SplitInfo=0.261140)
+                                LEAF class=0 samples=173 probabilities={0: 0.872832, 1: 0.127168}
+                            locCodeAndComment > 0.375000 (InformationGain=0.053834, GainRatio=0.206149, SplitInfo=0.261140)
+                                LEAF class=1 samples=7 probabilities={0: 0.285714, 1: 0.714286}
+                        v(g) > 0.000858 (InformationGain=0.028333, GainRatio=0.057176, SplitInfo=0.495544)
+                            v(g) <= 0.019226 (InformationGain=0.021648, GainRatio=0.150790, SplitInfo=0.143567)
+                                LEAF class=1 samples=25 probabilities={0: 0.0, 1: 1.0}
+                            v(g) > 0.019226 (InformationGain=0.021648, GainRatio=0.150790, SplitInfo=0.143567)
+                                LEAF class=0 samples=1360 probabilities={0: 0.581618, 1: 0.418382}
+                    ev(g) > 0.296875 (InformationGain=0.002504, GainRatio=0.087539, SplitInfo=0.028607)
+                        LEAF class=0 samples=5 probabilities={0: 1.0, 1: 0.0}
+loc > 0.106064 (InformationGain=0.061241, GainRatio=0.062356, SplitInfo=0.982120)
+    n <= 0.894428 (InformationGain=0.009996, GainRatio=0.033674, SplitInfo=0.296854)
+        loc <= 0.250296 (InformationGain=0.024480, GainRatio=0.025062, SplitInfo=0.976801)
+            loc <= 0.108864 (InformationGain=0.011257, GainRatio=0.103380, SplitInfo=0.108892)
+                LEAF class=1 samples=30 probabilities={0: 0.0, 1: 1.0}
+            loc > 0.108864 (InformationGain=0.011257, GainRatio=0.103380, SplitInfo=0.108892)
+                i <= 0.610270 (InformationGain=0.003651, GainRatio=0.024056, SplitInfo=0.151764)
+                    v(g) <= 0.365460 (InformationGain=0.002613, GainRatio=0.011368, SplitInfo=0.229843)
+                        n <= 0.332262 (InformationGain=0.003526, GainRatio=0.123135, SplitInfo=0.028638)
+                            loc <= 0.108908 (InformationGain=0.003791, GainRatio=0.016781, SplitInfo=0.225922)
+                                LEAF class=0 samples=81 probabilities={0: 0.666667, 1: 0.333333}
+                            loc > 0.108908 (InformationGain=0.003791, GainRatio=0.016781, SplitInfo=0.225922)
+                                LEAF class=1 samples=2050 probabilities={0: 0.478049, 1: 0.521951}
+                        n > 0.332262 (InformationGain=0.003526, GainRatio=0.123135, SplitInfo=0.028638)
+                            LEAF class=0 samples=7 probabilities={0: 1.0, 1: 0.0}
+                    v(g) > 0.365460 (InformationGain=0.002613, GainRatio=0.011368, SplitInfo=0.229843)
+                        i <= 0.420803 (InformationGain=0.043686, GainRatio=0.140041, SplitInfo=0.311952)
+                            locCodeAndComment <= 0.625540 (InformationGain=0.064000, GainRatio=0.108745, SplitInfo=0.588538)
+                                n <= 0.300689 (InformationGain=0.068462, GainRatio=0.135159, SplitInfo=0.506531)
+                                    LEAF class=1 samples=57 probabilities={0: 0.280702, 1: 0.719298}
+                                n > 0.300689 (InformationGain=0.068462, GainRatio=0.135159, SplitInfo=0.506531)
+                                    LEAF class=0 samples=8 probabilities={0: 0.75, 1: 0.25}
+                            locCodeAndComment > 0.625540 (InformationGain=0.064000, GainRatio=0.108745, SplitInfo=0.588538)
+                                LEAF class=1 samples=10 probabilities={0: 0.0, 1: 1.0}
+                        i > 0.420803 (InformationGain=0.043686, GainRatio=0.140041, SplitInfo=0.311952)
+                            LEAF class=0 samples=5 probabilities={0: 0.8, 1: 0.2}
+                i > 0.610270 (InformationGain=0.003651, GainRatio=0.024056, SplitInfo=0.151764)
+                    n <= 0.178326 (InformationGain=0.258378, GainRatio=0.259334, SplitInfo=0.996314)
+                        LEAF class=1 samples=24 probabilities={0: 0.0, 1: 1.0}
+                    n > 0.178326 (InformationGain=0.258378, GainRatio=0.259334, SplitInfo=0.996314)
+                        b <= 0.200838 (InformationGain=0.532843, GainRatio=0.598388, SplitInfo=0.890463)
+                            LEAF class=0 samples=8 probabilities={0: 1.0, 1: 0.0}
+                        b > 0.200838 (InformationGain=0.532843, GainRatio=0.598388, SplitInfo=0.890463)
+                            LEAF class=1 samples=15 probabilities={0: 0.2, 1: 0.8}
+        loc > 0.250296 (InformationGain=0.024480, GainRatio=0.025062, SplitInfo=0.976801)
+            v(g) <= 0.001333 (InformationGain=0.009965, GainRatio=0.081869, SplitInfo=0.121717)
+                i <= 0.727499 (InformationGain=0.251644, GainRatio=0.274038, SplitInfo=0.918281)
+                    LEAF class=0 samples=10 probabilities={0: 1.0, 1: 0.0}
+                i > 0.727499 (InformationGain=0.251644, GainRatio=0.274038, SplitInfo=0.918281)
+                    b <= 0.393093 (InformationGain=0.493431, GainRatio=0.528273, SplitInfo=0.934047)
+                        LEAF class=1 samples=11 probabilities={0: 0.272727, 1: 0.727273}
+                    b > 0.393093 (InformationGain=0.493431, GainRatio=0.528273, SplitInfo=0.934047)
+                        LEAF class=0 samples=7 probabilities={0: 1.0, 1: 0.0}
+            v(g) > 0.001333 (InformationGain=0.009965, GainRatio=0.081869, SplitInfo=0.121717)
+                loc <= 0.253114 (InformationGain=0.003493, GainRatio=0.046604, SplitInfo=0.074948)
+                    LEAF class=1 samples=13 probabilities={0: 0.0, 1: 1.0}
+                loc > 0.253114 (InformationGain=0.003493, GainRatio=0.046604, SplitInfo=0.074948)
+                    loc <= 0.256089 (InformationGain=0.002397, GainRatio=0.016588, SplitInfo=0.144498)
+                        i <= 0.567868 (InformationGain=0.150856, GainRatio=0.227461, SplitInfo=0.663219)
+                            n <= 0.232303 (InformationGain=0.338252, GainRatio=0.404311, SplitInfo=0.836614)
+                                i <= 0.274873 (InformationGain=0.069452, GainRatio=0.074195, SplitInfo=0.936073)
+                                    LEAF class=1 samples=12 probabilities={0: 0.25, 1: 0.75}
+                                i > 0.274873 (InformationGain=0.069452, GainRatio=0.074195, SplitInfo=0.936073)
+                                    LEAF class=0 samples=7 probabilities={0: 0.571429, 1: 0.428571}
+                            n > 0.232303 (InformationGain=0.338252, GainRatio=0.404311, SplitInfo=0.836614)
+                                LEAF class=0 samples=8 probabilities={0: 1.0, 1: 0.0}
+                        i > 0.567868 (InformationGain=0.150856, GainRatio=0.227461, SplitInfo=0.663219)
+                            LEAF class=1 samples=5 probabilities={0: 0.0, 1: 1.0}
+                    loc > 0.256089 (InformationGain=0.002397, GainRatio=0.016588, SplitInfo=0.144498)
+                        loc <= 0.259001 (InformationGain=0.003019, GainRatio=0.045106, SplitInfo=0.066925)
+                            LEAF class=1 samples=11 probabilities={0: 0.0, 1: 1.0}
+                        loc > 0.259001 (InformationGain=0.003019, GainRatio=0.045106, SplitInfo=0.066925)
+                            loc <= 0.259020 (InformationGain=0.002252, GainRatio=0.025621, SplitInfo=0.087891)
+                                i <= 0.326925 (InformationGain=0.411503, GainRatio=0.450287, SplitInfo=0.913869)
+                                    LEAF class=0 samples=12 probabilities={0: 0.75, 1: 0.25}
+                                i > 0.326925 (InformationGain=0.411503, GainRatio=0.450287, SplitInfo=0.913869)
+                                    LEAF class=1 samples=5 probabilities={0: 0.0, 1: 1.0}
+                            loc > 0.259020 (InformationGain=0.002252, GainRatio=0.025621, SplitInfo=0.087891)
+                                LEAF class=1 samples=1434 probabilities={0: 0.271269, 1: 0.728731}
+    n > 0.894428 (InformationGain=0.009996, GainRatio=0.033674, SplitInfo=0.296854)
+        locCodeAndComment <= 0.001991 (InformationGain=0.070499, GainRatio=0.084195, SplitInfo=0.837328)
+            i <= 0.413977 (InformationGain=0.036539, GainRatio=0.078114, SplitInfo=0.467766)
+                LEAF class=0 samples=6 probabilities={0: 0.666667, 1: 0.333333}
+            i > 0.413977 (InformationGain=0.036539, GainRatio=0.078114, SplitInfo=0.467766)
+                v(g) <= 0.913462 (InformationGain=0.136479, GainRatio=0.140561, SplitInfo=0.970957)
+                    lOCode <= 0.998479 (InformationGain=0.086545, GainRatio=0.087697, SplitInfo=0.986857)
+                        loc <= 0.730169 (InformationGain=0.161124, GainRatio=0.179816, SplitInfo=0.896050)
+                            n <= 0.994074 (InformationGain=0.320267, GainRatio=0.333855, SplitInfo=0.959302)
+                                LEAF class=1 samples=7 probabilities={0: 0.142857, 1: 0.857143}
+                            n > 0.994074 (InformationGain=0.320267, GainRatio=0.333855, SplitInfo=0.959302)
+                                LEAF class=0 samples=5 probabilities={0: 0.8, 1: 0.2}
+                        loc > 0.730169 (InformationGain=0.161124, GainRatio=0.179816, SplitInfo=0.896050)
+                            LEAF class=1 samples=5 probabilities={0: 0.0, 1: 1.0}
+                    lOCode > 0.998479 (InformationGain=0.086545, GainRatio=0.087697, SplitInfo=0.986857)
+                        ev(g) <= 0.031250 (InformationGain=0.160442, GainRatio=0.160722, SplitInfo=0.998252)
+                            LEAF class=0 samples=7 probabilities={0: 0.857143, 1: 0.142857}
+                        ev(g) > 0.031250 (InformationGain=0.160442, GainRatio=0.160722, SplitInfo=0.998252)
+                            LEAF class=1 samples=7 probabilities={0: 0.428571, 1: 0.571429}
+                v(g) > 0.913462 (InformationGain=0.136479, GainRatio=0.140561, SplitInfo=0.970957)
+                    LEAF class=1 samples=19 probabilities={0: 0.052632, 1: 0.947368}
+        locCodeAndComment > 0.001991 (InformationGain=0.070499, GainRatio=0.084195, SplitInfo=0.837328)
+            ev(g) <= 0.389633 (InformationGain=0.035476, GainRatio=0.036005, SplitInfo=0.985310)
+                v(g) <= 0.644231 (InformationGain=0.094275, GainRatio=0.199706, SplitInfo=0.472068)
+                    LEAF class=1 samples=56 probabilities={0: 0.071429, 1: 0.928571}
+                v(g) > 0.644231 (InformationGain=0.094275, GainRatio=0.199706, SplitInfo=0.472068)
+                    LEAF class=0 samples=7 probabilities={0: 0.571429, 1: 0.428571}
+            ev(g) > 0.389633 (InformationGain=0.035476, GainRatio=0.036005, SplitInfo=0.985310)
+                LEAF class=1 samples=82 probabilities={0: 0.012195, 1: 0.987805}

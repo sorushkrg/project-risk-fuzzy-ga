@@ -551,6 +551,243 @@ class C45DecisionTree:
 
 
 # =========================================================
+# VISUALIZATION
+# =========================================================
+
+def _assign_tree_plot_positions(node, leaf_counter, positions):
+    """Assign x-coordinates by leaf order and y-coordinates by tree depth."""
+    if node.is_leaf:
+        x = leaf_counter[0]
+        leaf_counter[0] += 1
+    else:
+        left_x = _assign_tree_plot_positions(node.left, leaf_counter, positions)
+        right_x = _assign_tree_plot_positions(node.right, leaf_counter, positions)
+        x = (left_x + right_x) / 2.0
+
+    y = -float(node.depth)
+    positions[id(node)] = (x, y)
+    return x
+
+
+def _collect_tree_nodes(node):
+    """Return all nodes in preorder for drawing edges and node labels."""
+    nodes = [node]
+    if not node.is_leaf:
+        nodes.extend(_collect_tree_nodes(node.left))
+        nodes.extend(_collect_tree_nodes(node.right))
+    return nodes
+
+
+def _draw_c45_tree(model, output_path, dpi=220):
+    """Draw the complete pruned C4.5-style tree and save a high-resolution PNG."""
+    import matplotlib.pyplot as plt
+
+    if model.root is None:
+        raise ValueError("Cannot plot the tree: model.root is empty.")
+
+    positions = {}
+    leaf_counter = [0]
+    _assign_tree_plot_positions(model.root, leaf_counter, positions)
+    nodes = _collect_tree_nodes(model.root)
+    leaf_count = max(leaf_counter[0], 1)
+    depth = max(int(model.tree_depth_), 1)
+
+    # The tree has 60 leaves in the current experiment. A wide canvas keeps
+    # the labels readable when the figure is zoomed or exported to PDF.
+    fig_width = max(22.0, leaf_count * 0.58)
+    fig_height = max(11.0, (depth + 1) * 1.45)
+    fig, ax = plt.subplots(figsize=(fig_width, fig_height))
+
+    # Draw branches first so that node boxes remain in the foreground.
+    for node in nodes:
+        if node.is_leaf:
+            continue
+
+        parent_x, parent_y = positions[id(node)]
+        for child, branch_label, horizontal_offset in (
+            (node.left, "<=", -0.10),
+            (node.right, ">", 0.10),
+        ):
+            child_x, child_y = positions[id(child)]
+            ax.plot(
+                [parent_x, child_x], [parent_y, child_y],
+                color="#64748b", linewidth=0.8, zorder=1
+            )
+            mid_x = (parent_x + child_x) / 2.0 + horizontal_offset
+            mid_y = (parent_y + child_y) / 2.0
+            ax.text(
+                mid_x, mid_y, branch_label,
+                ha="center", va="center", fontsize=5.8,
+                color="#334155", zorder=2,
+                bbox={"boxstyle": "round,pad=0.12", "fc": "white", "ec": "none", "alpha": 0.9},
+            )
+
+    # Draw decision nodes and leaves.
+    for node in nodes:
+        x, y = positions[id(node)]
+
+        if node.is_leaf:
+            predicted_class = int(node.prediction)
+            raw_probs = node.raw_probabilities or {}
+            confidence = max(raw_probs.values()) if raw_probs else 0.0
+            class_name = "Defective" if predicted_class == 1 else "Non-defective"
+            label = (
+                f"{class_name} ({predicted_class})\n"
+                f"n={node.samples}\n"
+                f"confidence={confidence:.2f}"
+            )
+            face_color = "#fee2e2" if predicted_class == 1 else "#dcfce7"
+            edge_color = "#b91c1c" if predicted_class == 1 else "#15803d"
+            fontsize = 5.6
+        else:
+            feature_name = model.feature_names_[node.feature]
+            label = f"{feature_name}\n<= {node.threshold:.4f}"
+            face_color = "#dbeafe"
+            edge_color = "#1d4ed8"
+            fontsize = 6.1
+
+        ax.text(
+            x, y, label,
+            ha="center", va="center", fontsize=fontsize,
+            color="#111827", zorder=3,
+            bbox={
+                "boxstyle": "round,pad=0.28",
+                "fc": face_color,
+                "ec": edge_color,
+                "linewidth": 0.75,
+            },
+        )
+
+    ax.set_title(
+        f"C4.5-style Decision Tree (depth={model.tree_depth_}, "
+        f"nodes={model.n_nodes_}, leaves={model.n_leaves_})",
+        fontsize=13, pad=18
+    )
+    ax.set_xlim(-1.0, max(leaf_count - 1, 0) + 1.0)
+    ax.set_ylim(-depth - 1.0, 1.0)
+    ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
+
+    # Also save a vector version. It remains sharp when enlarged in a thesis.
+    pdf_path = os.path.splitext(output_path)[0] + ".pdf"
+    fig.savefig(pdf_path, format="pdf", bbox_inches="tight")
+    plt.close(fig)
+    return output_path, pdf_path
+
+
+def _draw_feature_importance(importance_df, output_path, dpi=300):
+    """Create a horizontal feature-importance chart."""
+    import matplotlib.pyplot as plt
+
+    if importance_df.empty:
+        raise ValueError("Cannot plot feature importance: the table is empty.")
+
+    plot_df = importance_df.sort_values("importance_percent", ascending=True)
+    height = max(6.0, 0.55 * len(plot_df) + 1.5)
+    fig, ax = plt.subplots(figsize=(10, height))
+
+    bars = ax.barh(
+        plot_df["feature"].astype(str),
+        plot_df["importance_percent"].astype(float),
+        color="#4776a8", edgecolor="#24476b", linewidth=0.6
+    )
+    ax.set_title("Feature Importance - GA Selected Features / C4.5", fontsize=13, pad=12)
+    ax.set_xlabel("Importance (%)")
+    ax.set_ylabel("Feature")
+    ax.grid(axis="x", linestyle="--", alpha=0.35)
+    ax.set_axisbelow(True)
+
+    max_value = float(plot_df["importance_percent"].max())
+    ax.set_xlim(0, max_value * 1.18 if max_value > 0 else 1)
+    for bar, value in zip(bars, plot_df["importance_percent"].astype(float)):
+        ax.text(
+            bar.get_width() + max_value * 0.015,
+            bar.get_y() + bar.get_height() / 2,
+            f"{value:.2f}%",
+            va="center", ha="left", fontsize=9
+        )
+
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
+    pdf_path = os.path.splitext(output_path)[0] + ".pdf"
+    fig.savefig(pdf_path, format="pdf", bbox_inches="tight")
+    plt.close(fig)
+    return output_path, pdf_path
+
+
+def _draw_confusion_matrix(model, X_test, y_test, threshold, output_path, dpi=300):
+    """Create a confusion-matrix heatmap using the final test threshold."""
+    import matplotlib.pyplot as plt
+    from sklearn.metrics import confusion_matrix
+
+    y_pred = model.predict(X_test, threshold=threshold)
+    cm = confusion_matrix(y_test, y_pred, labels=[0, 1])
+
+    fig, ax = plt.subplots(figsize=(7.5, 6.5))
+    image = ax.imshow(cm, interpolation="nearest", cmap="Blues")
+    fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04, label="Number of samples")
+
+    class_labels = ["Non-defective (0)", "Defective (1)"]
+    ax.set(
+        xticks=np.arange(2),
+        yticks=np.arange(2),
+        xticklabels=class_labels,
+        yticklabels=class_labels,
+        xlabel="Predicted class",
+        ylabel="Actual class",
+        title=f"C4.5-style Confusion Matrix (threshold={threshold:.2f})",
+    )
+    plt.setp(ax.get_xticklabels(), rotation=10, ha="right", rotation_mode="anchor")
+
+    threshold_value = cm.max() / 2.0 if cm.size else 0
+    for row in range(cm.shape[0]):
+        for col in range(cm.shape[1]):
+            ax.text(
+                col, row, f"{cm[row, col]:,}",
+                ha="center", va="center", fontsize=13,
+                color="white" if cm[row, col] > threshold_value else "black"
+            )
+
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
+    pdf_path = os.path.splitext(output_path)[0] + ".pdf"
+    fig.savefig(pdf_path, format="pdf", bbox_inches="tight")
+    plt.close(fig)
+    return output_path, pdf_path, cm
+
+
+def save_c45_visualizations(model, X_test, y_test, importance_df,
+                            figures_dir, timestamp, threshold):
+    """Save tree, feature-importance, and confusion-matrix figures."""
+    import matplotlib.pyplot as plt  # noqa: F401 - fail early with a clear dependency error
+
+    os.makedirs(figures_dir, exist_ok=True)
+    paths = {}
+
+    tree_png = os.path.join(figures_dir, f"c45_tree_structure_v5_{timestamp}.png")
+    paths["tree"] = _draw_c45_tree(model, tree_png)
+
+    importance_png = os.path.join(figures_dir, f"c45_feature_importance_v5_{timestamp}.png")
+    paths["feature_importance"] = _draw_feature_importance(importance_df, importance_png)
+
+    confusion_png = os.path.join(figures_dir, f"c45_confusion_matrix_v5_{timestamp}.png")
+    confusion_png_path, confusion_pdf_path, cm = _draw_confusion_matrix(
+        model, X_test, y_test, threshold, confusion_png
+    )
+    paths["confusion_matrix"] = (confusion_png_path, confusion_pdf_path)
+    paths["confusion_matrix_values"] = cm.tolist()
+
+    print("\n[STEP 8] Saving visualizations")
+    for figure_name in ("tree", "feature_importance", "confusion_matrix"):
+        png_path, pdf_path = paths[figure_name]
+        print(f"✓ {figure_name}: {png_path}")
+        print(f"  PDF: {pdf_path}")
+    print(f"✓ Confusion matrix values: {paths['confusion_matrix_values']}")
+    return paths
+
+
+# =========================================================
 # EVALUATION
 # =========================================================
 
@@ -682,8 +919,10 @@ def train_c45():
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     report_dir = os.path.join(project_root, "report")
     models_dir = os.path.join(project_root, "models")
+    figures_dir = os.path.join(report_dir, "figures")
     os.makedirs(report_dir, exist_ok=True)
     os.makedirs(models_dir, exist_ok=True)
+    os.makedirs(figures_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     report_path = os.path.join(report_dir, f"c45_report_v5_{timestamp}.txt")
 
@@ -829,7 +1068,18 @@ def train_c45():
         importance_path = os.path.join(models_dir, 'c45_feature_importance_v5.csv')
         importance_df.to_csv(importance_path, index=False)
 
-        print("\n[STEP 7] Extracting rules")
+        # Create thesis-ready figures from the final model and test predictions.
+        figure_paths = save_c45_visualizations(
+            model=model,
+            X_test=X_test_np,
+            y_test=y_test,
+            importance_df=importance_df,
+            figures_dir=figures_dir,
+            timestamp=timestamp,
+            threshold=best_threshold,
+        )
+
+        print("\n[STEP 9] Extracting rules")
         rules = model.extract_rules()
         rules_df = pd.DataFrame(rules)
         rules_path = os.path.join(models_dir, 'c45_extracted_rules_v5.csv')
@@ -842,7 +1092,7 @@ def train_c45():
         with open(tree_path, 'w', encoding='utf-8') as f:
             f.write(model.export_text())
 
-        print("\n[STEP 9] Saving model and configuration")
+        print("\n[STEP 10] Saving model and configuration")
         model_path = os.path.join(models_dir, 'c45_model_v5.pkl')
         joblib.dump(model, model_path)
         config = {
@@ -866,8 +1116,18 @@ def train_c45():
                 'oof_specificity_at_threshold': best_threshold_spec,
             },
             'tree_structure': {
-                'depth': model.tree_depth_, 'leaf_nodes': model.n_leaves_,
+                'depth': model.tree_depth_, 'nodes': model.n_nodes_,
+                'leaf_nodes': model.n_leaves_,
                 'pruning_changes': model.pruning_changes_, 'rules': len(rules),
+            },
+            'visualizations': {
+                'figures_directory': figures_dir,
+                'tree_png': figure_paths['tree'][0],
+                'tree_pdf': figure_paths['tree'][1],
+                'feature_importance_png': figure_paths['feature_importance'][0],
+                'feature_importance_pdf': figure_paths['feature_importance'][1],
+                'confusion_matrix_png': figure_paths['confusion_matrix'][0],
+                'confusion_matrix_pdf': figure_paths['confusion_matrix'][1],
             },
             'metrics': metrics,
         }

@@ -1,0 +1,453 @@
+================================================================================
+PHASE 4 - MAMDANI FUZZY SYSTEM (CART-GUIDED V5)
+================================================================================
+
+Architecture:
+BPSO Feature Selection
+        ↓
+CART Decision Tree
+        ↓
+CART Leaf Paths
+        ↓
+Feature-specific Data-aware Fuzzy Mapping
+        ↓
+Ambiguity-aware Rule Construction
+        ↓
+True-Duplicate Rule Merging
+        ↓
+Conflict-Preserving Rule Construction
+        ↓
+Mamdani Fuzzy Inference
+        ↓
+Defuzzification
+        ↓
+Phase 5: GA Membership Optimization
+
+[STEP 1] Loading data...
+✓ X_train: (9939, 8)
+✓ X_test:  (2485, 8)
+✓ Features: ['loc', 'v_g', 'ev_g', 'n', 'i', 'lOCode', 'lOBlank', 'locCodeAndComment']
+✓ Test class distribution: {0: 1381, 1: 1104}
+
+[STEP 2] Loading CART decision tree...
+✓ CART model: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/decision_tree_model_optimized.pkl
+✓ Tree depth: 7
+✓ Tree leaves: 40
+
+[STEP 3] Building membership functions...
+✓ Membership variables: 8
+
+  loc:
+    Low    = (0.0, 0.03328726917853053, 0.08463097333777381)
+    Medium = (0.03328726917853053, 0.08463097333777381, 0.2303394583311112)
+    High   = (0.08463097333777381, 0.2303394583311112, 1.0)
+
+  v_g:
+    Low    = (0.0, 0.023559505048279555, 0.052405658894433355)
+    Medium = (0.023559505048279555, 0.052405658894433355, 0.19716221953813845)
+    High   = (0.052405658894433355, 0.19716221953813845, 1.0000000000000002)
+
+  ev_g:
+    Low    = (0.0, 0.02, 0.04)
+    Medium = (0.02, 0.04, 0.1326842620037496)
+    High   = (0.04, 0.1326842620037496, 1.0)
+
+  n:
+    Low    = (0.0, 0.02, 0.04395666735194558)
+    Medium = (0.02, 0.04395666735194558, 0.17347887080542174)
+    High   = (0.04395666735194558, 0.17347887080542174, 1.0)
+
+  i:
+    Low    = (0.0, 0.07038770011937001, 0.14399991145421864)
+    Medium = (0.07038770011937001, 0.14399991145421864, 0.27292164583830947)
+    High   = (0.14399991145421864, 0.27292164583830947, 1.0)
+
+  lOCode:
+    Low    = (0.0, 0.0415398786775171, 0.0805773546544549)
+    Medium = (0.0415398786775171, 0.0805773546544549, 0.17867874746810747)
+    High   = (0.0805773546544549, 0.17867874746810747, 1.0)
+
+  lOBlank:
+    Low    = (0.0, 0.02, 0.0681397676129232)
+    Medium = (0.02, 0.0681397676129232, 0.19882893477651203)
+    High   = (0.0681397676129232, 0.19882893477651203, 1.0)
+
+  locCodeAndComment:
+    Low    = (0.0, 0.03198406286537647, 0.051984062865376476)
+    Medium = (0.03198406286537647, 0.051984062865376476, 0.07198406286537648)
+    High   = (0.051984062865376476, 0.07198406286537648, 1.0)
+
+[STEP 4] Building Mamdani fuzzy system...
+✓ Input variables: 8
+✓ Output variable: Risk
+✓ Output terms: ('Low', 'Medium', 'High')
+
+[STEP 5] Extracting CART-guided Mamdani rules...
+✓ Raw CART leaf rules: 40
+✓ Raw duplicate rules: 2
+✓ Raw conflicting rules: 7
+✓ Raw duplicate groups: 2
+✓ Raw conflict groups: 5
+
+================================================================================
+RAW CONFLICT DETAILS
+================================================================================
+
+Conflict Group 1
+--------------------------------------------------------------------------------
+Conditions:
+  lOBlank IS Low
+  loc IS Low
+  n IS Low
+  v_g IS Low
+
+Conflicting rules:
+  Rule 1: output=Medium, p=0.4633, samples=213, depth=7, path_samples=213, avg_membership=0.9891, min_membership=0.9570
+  Rule 2: output=High, p=0.7185, samples=73, depth=7, path_samples=73, avg_membership=0.8990, min_membership=0.6123
+
+Conflict Group 2
+--------------------------------------------------------------------------------
+Conditions:
+  lOBlank IS Low
+  loc IS Low
+  n IS Low
+
+Conflicting rules:
+  Rule 1: output=Low, p=0.2032, samples=661, depth=6, path_samples=661, avg_membership=0.9093, min_membership=0.7838
+  Rule 2: output=High, p=1.0000, samples=60, depth=6, path_samples=60, avg_membership=0.9343, min_membership=0.8426
+  Rule 3: output=High, p=1.0000, samples=103, depth=5, path_samples=103, avg_membership=0.6938, min_membership=0.5322
+
+Conflict Group 3
+--------------------------------------------------------------------------------
+Conditions:
+  lOBlank IS Medium
+  loc IS Low
+
+Conflicting rules:
+  Rule 1: output=High, p=1.0000, samples=162, depth=3, path_samples=162, avg_membership=0.7381, min_membership=0.7096
+  Rule 2: output=Low, p=0.2482, samples=742, depth=4, path_samples=742, avg_membership=0.8162, min_membership=0.6327
+  Rule 3: output=High, p=1.0000, samples=172, depth=5, path_samples=172, avg_membership=0.7384, min_membership=0.5600
+
+Conflict Group 4
+--------------------------------------------------------------------------------
+Conditions:
+  ev_g IS Low
+  i IS High
+  loc IS High
+  n IS High
+  v_g IS High
+
+Conflicting rules:
+  Rule 1: output=High, p=0.7161, samples=169, depth=7, path_samples=169, avg_membership=0.9277, min_membership=0.7377
+  Rule 2: output=Low, p=0.2174, samples=22, depth=7, path_samples=22, avg_membership=0.9685, min_membership=0.8427
+
+Conflict Group 5
+--------------------------------------------------------------------------------
+Conditions:
+  ev_g IS High
+  i IS High
+  loc IS High
+  n IS High
+  v_g IS High
+
+Conflicting rules:
+  Rule 1: output=Medium, p=0.5920, samples=121, depth=7, path_samples=121, avg_membership=0.9059, min_membership=0.5639
+  Rule 2: output=High, p=0.8209, samples=630, depth=7, path_samples=630, avg_membership=0.9898, min_membership=0.9488
+
+================================================================================
+
+================================================================================
+CONFLICT STRENGTH ANALYSIS
+================================================================================
+
+Conflict Group 1
+--------------------------------------------------------------------------------
+Conditions:
+  lOBlank IS Low
+  loc IS Low
+  n IS Low
+  v_g IS Low
+
+Rules:
+
+  Rule 1
+    Output:           Medium
+    Probability:      0.4633
+    Samples:          213
+    Sample ratio:     0.7448
+    Avg membership:   0.9891
+    Min membership:   0.9570
+    Diagnostic score: 0.763640
+
+  Rule 2
+    Output:           High
+    Probability:      0.7185
+    Samples:          73
+    Sample ratio:     0.2552
+    Avg membership:   0.8990
+    Min membership:   0.6123
+    Diagnostic score: 0.279603
+
+Conflict Group 2
+--------------------------------------------------------------------------------
+Conditions:
+  lOBlank IS Low
+  loc IS Low
+  n IS Low
+
+Rules:
+
+  Rule 1
+    Output:           Low
+    Probability:      0.2032
+    Samples:          661
+    Sample ratio:     0.8022
+    Avg membership:   0.9093
+    Min membership:   0.7838
+    Diagnostic score: 0.945866
+
+  Rule 2
+    Output:           High
+    Probability:      1.0000
+    Samples:          60
+    Sample ratio:     0.0728
+    Avg membership:   0.9343
+    Min membership:   0.8426
+    Diagnostic score: 0.102052
+
+  Rule 3
+    Output:           High
+    Probability:      1.0000
+    Samples:          103
+    Sample ratio:     0.1250
+    Avg membership:   0.6938
+    Min membership:   0.5322
+    Diagnostic score: 0.130097
+
+Conflict Group 3
+--------------------------------------------------------------------------------
+Conditions:
+  lOBlank IS Medium
+  loc IS Low
+
+Rules:
+
+  Rule 1
+    Output:           High
+    Probability:      1.0000
+    Samples:          162
+    Sample ratio:     0.1506
+    Avg membership:   0.7381
+    Min membership:   0.7096
+    Diagnostic score: 0.166690
+
+  Rule 2
+    Output:           Low
+    Probability:      0.2482
+    Samples:          742
+    Sample ratio:     0.6896
+    Avg membership:   0.8162
+    Min membership:   0.6327
+    Diagnostic score: 0.704584
+
+  Rule 3
+    Output:           High
+    Probability:      1.0000
+    Samples:          172
+    Sample ratio:     0.1599
+    Avg membership:   0.7384
+    Min membership:   0.5600
+    Diagnostic score: 0.177061
+
+Conflict Group 4
+--------------------------------------------------------------------------------
+Conditions:
+  ev_g IS Low
+  i IS High
+  loc IS High
+  n IS High
+  v_g IS High
+
+Rules:
+
+  Rule 1
+    Output:           High
+    Probability:      0.7161
+    Samples:          169
+    Sample ratio:     0.8848
+    Avg membership:   0.9277
+    Min membership:   0.7377
+    Diagnostic score: 0.998247
+
+  Rule 2
+    Output:           Low
+    Probability:      0.2174
+    Samples:          22
+    Sample ratio:     0.1152
+    Avg membership:   0.9685
+    Min membership:   0.8427
+    Diagnostic score: 0.143086
+
+Conflict Group 5
+--------------------------------------------------------------------------------
+Conditions:
+  ev_g IS High
+  i IS High
+  loc IS High
+  n IS High
+  v_g IS High
+
+Rules:
+
+  Rule 1
+    Output:           Medium
+    Probability:      0.5920
+    Samples:          121
+    Sample ratio:     0.1611
+    Avg membership:   0.9059
+    Min membership:   0.5639
+    Diagnostic score: 0.159389
+
+  Rule 2
+    Output:           High
+    Probability:      0.8209
+    Samples:          630
+    Sample ratio:     0.8389
+    Avg membership:   0.9898
+    Min membership:   0.9488
+    Diagnostic score: 1.096739
+
+================================================================================
+
+✓ Raw contradictory antecedents: 5
+⚠ Raw contradictions detected before rule merging.
+
+Raw Rule Output Distribution:
+  Low:    12
+  Medium: 14
+  High:   14
+
+Fuzzy Mapping Statistics:
+  Accepted mappings: 143
+  Weak mappings: 0
+  Ambiguous mappings: 2
+
+✓ Final fuzzy rules after true-duplicate merging: 36
+✓ True duplicate rules merged: 4
+✓ Conflicting rules preserved: 7
+✓ Empty antecedent rules removed: 0
+✓ Remaining contradictory antecedents: 5
+⚠ WARNING: contradictory antecedents remain.
+
+Final Rule Output Distribution:
+  Low:    12
+  Medium: 12
+  High:   12
+✓ Mamdani rules added: 36
+✓ Rule weights — min: 0.050, mean: 0.154, max: 0.517
+
+First 10 Mamdani Rules:
+  IF (lOBlank IS Medium) AND (loc IS Medium) AND (v_g IS Medium) THEN (Risk IS Medium) WEIGHT 0.5174
+  IF (i IS High) AND (lOBlank IS High) AND (loc IS High) AND (n IS High) THEN (Risk IS Medium) WEIGHT 0.4128
+  IF (lOBlank IS Low) AND (lOCode IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.5096
+  IF (i IS Medium) AND (lOBlank IS Medium) AND (loc IS Low) AND (n IS Medium) THEN (Risk IS Low) WEIGHT 0.3776
+  IF (lOBlank IS Medium) AND (loc IS Low) THEN (Risk IS Low) WEIGHT 0.3815
+  IF (ev_g IS High) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS High) WEIGHT 0.4022
+  IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.3568
+  IF (lOBlank IS Low) AND (lOCode IS Low) AND (locCodeAndComment IS Low) THEN (Risk IS Medium) WEIGHT 0.2275
+  IF (lOBlank IS Medium) AND (lOCode IS High) AND (loc IS High) AND (locCodeAndComment IS Low) AND (n IS High) THEN (Risk IS Medium) WEIGHT 0.1677
+  IF (lOBlank IS Medium) AND (loc IS Low) THEN (Risk IS High) WEIGHT 0.2714
+
+[STEP 6] Running Mamdani inference...
+✓ Test samples: 2485
+✓ Zero-firing samples: 0
+✓ Valid fuzzy predictions: 2485
+
+Fuzzy Score Distribution:
+  Mean: 0.4835302432154628
+  Std:  0.05238434463550721
+  Min:  0.33540107928343404
+  Max:  0.7558262379817201
+  Predicted Class 0: 1215
+  Predicted Class 1: 1270
+
+[STEP 7] Final test evaluation...
+
+================================================================================
+PHASE 4 MAMDANI FUZZY SYSTEM - FINAL RESULTS
+================================================================================
+Threshold:           0.50
+Accuracy:            0.6225
+Balanced Accuracy:   0.6253
+Precision:           0.5654
+Recall/Sensitivity:  0.6504
+Specificity:         0.6003
+F1-Score:            0.6049
+MCC:                 0.2492
+ROC-AUC:             0.6526
+PR-AUC:              0.5600
+Valid predictions:   2485
+Invalid predictions: 0
+
+Confusion Matrix:
+TN=829, FP=552, FN=386, TP=718
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.68      0.60      0.64      1381
+           1       0.57      0.65      0.60      1104
+
+    accuracy                           0.62      2485
+   macro avg       0.62      0.63      0.62      2485
+weighted avg       0.63      0.62      0.62      2485
+
+
+[STEP 8] Saving rules...
+✓ Rule CSV: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/mamdani_rules_cart_v5.csv
+✓ Rule text: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/mamdani_rules_cart_v5.txt
+
+[STEP 9] Saving Phase 4 configuration...
+✓ JSON report: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase4_mamdani_fuzzy_v5_2026-11-15_00-18-50.json
+
+[STEP 10] Saving fuzzy scores...
+✓ Fuzzy scores: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase4_mamdani_scores_v5_2026-11-15_00-18-50.csv
+
+================================================================================
+PHASE 4 MAMDANI V5 COMPLETED
+================================================================================
+Feature Selection: BPSO
+Decision Tree: CART
+Fuzzy Inference: Mamdani
+Features: 8
+Raw CART rules: 40
+Raw contradictory antecedents: 5
+Final Mamdani rules: 36
+Accuracy: 0.6225
+Balanced Accuracy: 0.6253
+Precision: 0.5654
+Recall: 0.6504
+Specificity: 0.6003
+F1-Score: 0.6049
+MCC: 0.2492
+ROC-AUC: 0.6526
+PR-AUC: 0.5600
+Zero-firing: 0
+Remaining contradictions: 5
+
+Mapping statistics:
+  Accepted: 143
+  Weak: 0
+  Ambiguous: 2
+
+Output distribution:
+  Rule Low: 12
+  Rule Medium: 12
+  Rule High: 12
+
+Prediction distribution:
+  Class 0: 1215
+  Class 1: 1270
+
+Report: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/phase4_mamdani_fuzzy_v5_2026-11-15_00-18-50.txt
+================================================================================

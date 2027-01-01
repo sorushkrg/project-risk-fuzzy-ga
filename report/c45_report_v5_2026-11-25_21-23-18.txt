@@ -1,0 +1,143 @@
+================================================================================
+C4.5 DECISION TREE FROM SCRATCH - V5
+================================================================================
+
+V5 fixes:
+  FIX A: candidate thresholds no longer restricted to class-change boundaries
+  FIX B: wider max_depth / smaller min_samples_leaf
+  FIX C: threshold search enforces specificity floor >= 0.30
+
+[STEP 1] Loading data...
+✓ Using: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/data/processed/X_train_selected_ga.csv
+✓ X_train: (9939, 9)
+✓ X_test:  (2485, 9)
+✓ Features: ['loc', 'v(g)', 'ev(g)', 'n', 'i', 'b', 'lOCode', 'lOBlank', 'locCodeAndComment']
+✓ y_train: {0: 5522, 1: 4417}
+✓ y_test:  {0: 1381, 1: 1104}
+
+[STEP 2] C4.5 Hyperparameter Optimization
+--------------------------------------------------------------------------------
+Parameter Grid:
+  max_depth: [7, 8, 9]
+  min_samples_split: [10, 15]
+  min_samples_leaf: [3, 5]
+  confidence_factor: [0.25]
+Total combinations: 12
+Total model fits: 60
+[01/12] depth=7, split=10, leaf=3, CF=0.25 | CV F1=0.5873 ±0.0324 | Train F1=0.6035 | Gap=0.0163
+[02/12] depth=7, split=10, leaf=5, CF=0.25 | CV F1=0.5858 ±0.0357 | Train F1=0.6033 | Gap=0.0175
+[03/12] depth=7, split=15, leaf=3, CF=0.25 | CV F1=0.5873 ±0.0325 | Train F1=0.6032 | Gap=0.0159
+[04/12] depth=7, split=15, leaf=5, CF=0.25 | CV F1=0.5858 ±0.0357 | Train F1=0.6025 | Gap=0.0167
+[05/12] depth=8, split=10, leaf=3, CF=0.25 | CV F1=0.6208 ±0.0258 | Train F1=0.6407 | Gap=0.0198
+[06/12] depth=8, split=10, leaf=5, CF=0.25 | CV F1=0.6198 ±0.0200 | Train F1=0.6381 | Gap=0.0182
+[07/12] depth=8, split=15, leaf=3, CF=0.25 | CV F1=0.6206 ±0.0261 | Train F1=0.6399 | Gap=0.0193
+[08/12] depth=8, split=15, leaf=5, CF=0.25 | CV F1=0.6197 ±0.0204 | Train F1=0.6367 | Gap=0.0170
+[09/12] depth=9, split=10, leaf=3, CF=0.25 | CV F1=0.6206 ±0.0234 | Train F1=0.6463 | Gap=0.0257
+[10/12] depth=9, split=10, leaf=5, CF=0.25 | CV F1=0.6224 ±0.0216 | Train F1=0.6458 | Gap=0.0234
+[11/12] depth=9, split=15, leaf=3, CF=0.25 | CV F1=0.6202 ±0.0234 | Train F1=0.6454 | Gap=0.0252
+[12/12] depth=9, split=15, leaf=5, CF=0.25 | CV F1=0.6217 ±0.0221 | Train F1=0.6440 | Gap=0.0223
+
+[GRID SEARCH TOP 10]
+ max_depth  min_samples_split  min_samples_leaf  confidence_factor  mean_cv_f1  std_cv_f1  mean_train_f1   f1_gap
+         9                 10                 5               0.25    0.622360   0.021649       0.645792 0.023431
+         9                 15                 5               0.25    0.621676   0.022085       0.644016 0.022341
+         8                 10                 3               0.25    0.620816   0.025843       0.640652 0.019836
+         9                 10                 3               0.25    0.620625   0.023444       0.646337 0.025711
+         8                 15                 3               0.25    0.620579   0.026067       0.639902 0.019324
+         9                 15                 3               0.25    0.620223   0.023422       0.645417 0.025195
+         8                 10                 5               0.25    0.619827   0.020026       0.638076 0.018249
+         8                 15                 5               0.25    0.619701   0.020446       0.636725 0.017024
+         7                 15                 3               0.25    0.587280   0.032488       0.603156 0.015876
+         7                 10                 3               0.25    0.587267   0.032433       0.603545 0.016278
+
+✓ Best Parameters:
+  max_depth: 9
+  min_samples_split: 10
+  min_samples_leaf: 5
+  confidence_factor: 0.25
+✓ Best CV F1: 0.6224
+✓ Train-CV Gap: 0.0234
+
+[OVERFITTING CHECK]
+Overfitting Risk: LOW
+
+[STEP 3] Training final C4.5 model...
+✓ Tree depth: 9
+✓ Nodes after pruning:  119
+✓ Leaves after pruning:  60
+✓ Pruning changes: 42
+
+[STEP 4] Optimizing decision threshold (specificity-constrained)...
+✓ Chosen threshold: 0.34 | OOF F1: 0.6780 | OOF Specificity: 0.5210
+
+[STEP 5] Final Test Evaluation
+
+================================================================================
+C4.5 FINAL TEST PERFORMANCE
+================================================================================
+Prediction threshold: 0.340
+Accuracy:             0.6684
+Balanced Accuracy:    0.6885
+Precision:            0.5855
+Recall/Sensitivity:   0.8687
+Specificity:          0.5083
+F1-Score:             0.6995
+ROC-AUC:              0.7638
+PR-AUC:               0.6969
+MCC:                  0.3952
+
+Confusion Matrix:
+TN=702, FP=679, FN=145, TP=959
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.83      0.51      0.63      1381
+           1       0.59      0.87      0.70      1104
+
+    accuracy                           0.67      2485
+   macro avg       0.71      0.69      0.66      2485
+weighted avg       0.72      0.67      0.66      2485
+
+
+[STEP 6] Feature importance
+          feature  importance  importance_percent
+          lOBlank    0.465661           46.566106
+              loc    0.329533           32.953310
+                n    0.070709            7.070856
+             v(g)    0.051621            5.162144
+                i    0.035812            3.581181
+                b    0.015481            1.548061
+locCodeAndComment    0.012793            1.279322
+           lOCode    0.010568            1.056828
+            ev(g)    0.007822            0.782191
+
+[STEP 7] Extracting rules
+✓ Rules extracted: 60
+ rule_id                                                                                                                                                                                    condition  predicted_class  confidence  samples  weighted_samples  defect_prob  depth
+       0                                                loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n <= 0.008726 AND lOCode <= 0.014148 AND b <= 0.003442                0    0.604993      681        673.425455     0.395007      7
+       1                                                 loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n <= 0.008726 AND lOCode <= 0.014148 AND b > 0.003442                1    0.875000        8          8.775540     0.875000      7
+       2                                                                   loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n <= 0.008726 AND lOCode > 0.014148                0    1.000000       18         16.199022     0.000000      6
+       3                                    loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n > 0.008726 AND i <= 0.056232 AND n <= 0.011916 AND b <= 0.003906                0    0.962963       27         24.523672     0.037037      8
+       4                 loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n > 0.008726 AND i <= 0.056232 AND n <= 0.011916 AND b > 0.003906 AND loc <= 0.005683                1    0.714286        7          7.425316     0.714286      9
+       5                  loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n > 0.008726 AND i <= 0.056232 AND n <= 0.011916 AND b > 0.003906 AND loc > 0.005683                0    0.800000        5          4.724868     0.200000      9
+       6                                                       loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n > 0.008726 AND i <= 0.056232 AND n > 0.011916                0    0.990741      108         97.419272     0.009259      7
+       7 loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n > 0.008726 AND i > 0.056232 AND lOBlank <= 0.022830 AND lOBlank <= 0.022255 AND lOBlank <= 0.000008                0    0.826316      570        535.257816     0.173684      9
+       8  loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n > 0.008726 AND i > 0.056232 AND lOBlank <= 0.022830 AND lOBlank <= 0.022255 AND lOBlank > 0.000008                1    1.000000       58         65.254924     1.000000      9
+       9                          loc <= 0.106064 AND lOBlank <= 0.045515 AND v(g) <= 0.567308 AND ev(g) <= 0.390625 AND n > 0.008726 AND i > 0.056232 AND lOBlank <= 0.022830 AND lOBlank > 0.022255                0    0.896552      841        776.441423     0.103448      8
+
+[STEP 9] Saving model and configuration
+✓ Model saved: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/c45_model_v5.pkl
+✓ Config saved: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/models/c45_config_v5.json
+
+================================================================================
+C4.5 V5 TRAINING COMPLETED
+================================================================================
+Best parameters: {'max_depth': 9, 'min_samples_split': 10, 'min_samples_leaf': 5, 'confidence_factor': 0.25}
+Threshold: 0.34
+Test F1: 0.6995
+Test Specificity: 0.5083
+ROC-AUC: 0.7638
+Rules: 60
+Tree depth: 9
+Report: /home/sorushkrg/Documents/GitHub/project-risk-fuzzy-ga/report/c45_report_v5_2026-11-25_21-23-18.txt

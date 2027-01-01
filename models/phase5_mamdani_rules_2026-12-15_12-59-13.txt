@@ -1,0 +1,43 @@
+# Phase 5 GA — Frozen Mamdani Rules
+# Generated: 2026-12-15_12-59-13
+# Total rules: 36
+# Optimal Threshold: 0.49
+# Validation MCC (optimal threshold): 0.2872
+# Test F1: 0.5926
+
+IF (lOBlank IS Medium) AND (loc IS Medium) AND (v_g IS Medium) THEN (Risk IS Medium) WEIGHT 0.5174
+IF (i IS High) AND (lOBlank IS High) AND (loc IS High) AND (n IS High) THEN (Risk IS Medium) WEIGHT 0.4128
+IF (lOBlank IS Low) AND (lOCode IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.5096
+IF (i IS Medium) AND (lOBlank IS Medium) AND (loc IS Low) AND (n IS Medium) THEN (Risk IS Low) WEIGHT 0.3776
+IF (lOBlank IS Medium) AND (loc IS Low) THEN (Risk IS Low) WEIGHT 0.3815
+IF (ev_g IS High) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS High) WEIGHT 0.4022
+IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.3568
+IF (lOBlank IS Low) AND (lOCode IS Low) AND (locCodeAndComment IS Low) THEN (Risk IS Medium) WEIGHT 0.2275
+IF (lOBlank IS Medium) AND (lOCode IS High) AND (loc IS High) AND (locCodeAndComment IS Low) AND (n IS High) THEN (Risk IS Medium) WEIGHT 0.1677
+IF (lOBlank IS Medium) AND (loc IS Low) THEN (Risk IS High) WEIGHT 0.2714
+IF (ev_g IS High) AND (loc IS High) AND (n IS Low) AND (v_g IS High) THEN (Risk IS High) WEIGHT 0.2137
+IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) AND (v_g IS Medium) THEN (Risk IS Medium) WEIGHT 0.1163
+IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) AND (v_g IS Low) THEN (Risk IS Medium) WEIGHT 0.0819
+IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) THEN (Risk IS High) WEIGHT 0.1324
+IF (ev_g IS Low) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS High) WEIGHT 0.0918
+IF (i IS High) AND (lOBlank IS Medium) AND (loc IS High) AND (locCodeAndComment IS High) THEN (Risk IS High) WEIGHT 0.0959
+IF (ev_g IS High) AND (loc IS High) AND (v_g IS High) THEN (Risk IS Medium) WEIGHT 0.0804
+IF (lOBlank IS Medium) AND (loc IS Low) AND (v_g IS Low) THEN (Risk IS Low) WEIGHT 0.0994
+IF (ev_g IS Low) AND (i IS High) AND (loc IS High) THEN (Risk IS High) WEIGHT 0.0934
+IF (lOBlank IS Medium) AND (lOCode IS High) AND (loc IS Medium) AND (locCodeAndComment IS Low) AND (n IS Medium) THEN (Risk IS Low) WEIGHT 0.0747
+IF (ev_g IS High) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS Medium) WEIGHT 0.0528
+IF (ev_g IS Low) AND (loc IS High) THEN (Risk IS High) WEIGHT 0.0691
+IF (i IS Low) AND (lOBlank IS Medium) AND (loc IS Low) AND (n IS Low) THEN (Risk IS Low) WEIGHT 0.0572
+IF (lOBlank IS Low) AND (loc IS Medium) AND (n IS Low) AND (v_g IS High) THEN (Risk IS Low) WEIGHT 0.0500
+IF (lOBlank IS Low) AND (loc IS Low) AND (n IS Low) AND (v_g IS Low) THEN (Risk IS High) WEIGHT 0.0500
+IF (lOBlank IS High) AND (loc IS High) THEN (Risk IS Medium) WEIGHT 0.0500
+IF (lOBlank IS High) AND (loc IS High) THEN (Risk IS High) WEIGHT 0.0500
+IF (lOBlank IS Low) AND (loc IS Medium) AND (n IS Low) AND (v_g IS Medium) THEN (Risk IS High) WEIGHT 0.0500
+IF (lOBlank IS Low) AND (lOCode IS Medium) AND (loc IS Medium) AND (n IS Medium) THEN (Risk IS Medium) WEIGHT 0.0500
+IF (ev_g IS Low) AND (i IS Low) AND (loc IS High) AND (v_g IS Medium) THEN (Risk IS Medium) WEIGHT 0.0500
+IF (loc IS Medium) THEN (Risk IS High) WEIGHT 0.0500
+IF (ev_g IS Low) AND (i IS High) AND (loc IS High) AND (v_g IS Low) THEN (Risk IS Medium) WEIGHT 0.0500
+IF (lOBlank IS High) AND (lOCode IS Medium) AND (loc IS Medium) AND (locCodeAndComment IS Low) THEN (Risk IS Low) WEIGHT 0.0500
+IF (ev_g IS Low) AND (i IS Low) AND (loc IS High) AND (v_g IS High) THEN (Risk IS Low) WEIGHT 0.0500
+IF (ev_g IS Low) AND (i IS High) AND (loc IS High) AND (n IS High) AND (v_g IS High) THEN (Risk IS Low) WEIGHT 0.0500
+IF (i IS Medium) AND (lOBlank IS Medium) AND (loc IS Medium) AND (locCodeAndComment IS High) THEN (Risk IS Low) WEIGHT 0.0500

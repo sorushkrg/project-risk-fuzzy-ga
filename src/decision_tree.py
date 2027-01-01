@@ -521,6 +521,43 @@ ALGORITHM: CART (Classification and Regression Trees)
         print(f"✓ Visualizations saved to: {viz_path}")
 
         # ---------------------------------------------------------
+        # Confusion Matrix Heatmap (فایل جداگانه)
+        # ---------------------------------------------------------
+
+        cm_data = np.array([[tn, fp], [fn, tp]])
+
+        fig_cm, ax_cm = plt.subplots(figsize=(6, 5))
+
+        im = ax_cm.imshow(cm_data, interpolation='nearest', cmap='Blues')
+        plt.colorbar(im, ax=ax_cm)
+
+        ax_cm.set_xticks([0, 1])
+        ax_cm.set_yticks([0, 1])
+        ax_cm.set_xticklabels(['Predicted\nNon-Defective (0)', 'Predicted\nDefective (1)'], fontsize=11)
+        ax_cm.set_yticklabels(['Actual\nNon-Defective (0)', 'Actual\nDefective (1)'], fontsize=11)
+
+        for i, row in enumerate([[tn, fp], [fn, tp]]):
+            for j, val in enumerate(row):
+                color = 'white' if cm_data[i, j] > cm_data.max() / 2 else 'black'
+                ax_cm.text(j, i, str(val), ha='center', va='center',
+                           fontsize=18, fontweight='bold', color=color)
+
+        ax_cm.set_title(
+            f'Confusion Matrix — CART (threshold={best_threshold:.2f})',
+            fontsize=13, fontweight='bold', pad=15
+        )
+        ax_cm.set_xlabel('Predicted Label', fontsize=12)
+        ax_cm.set_ylabel('True Label', fontsize=12)
+
+        plt.tight_layout()
+
+        cm_path = os.path.join(report_dir, f"decision_tree_confusion_matrix_{timestamp}.png")
+        plt.savefig(cm_path, dpi=300, bbox_inches='tight')
+        plt.close()
+
+        print(f"✓ Confusion Matrix saved to:  {cm_path}")
+
+        # ---------------------------------------------------------
         # STEP 9: Save Model & Configuration
         # ---------------------------------------------------------
 

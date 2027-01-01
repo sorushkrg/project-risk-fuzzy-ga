@@ -1,0 +1,99 @@
+======================================================================
+--- GENETIC ALGORITHM FEATURE SELECTION (OPTIMIZED) ---
+======================================================================
+
+[STEP 1] Loading training data...
+----------------------------------------------------------------------
+✓ Data Loaded Successfully
+  X_train shape: (9939, 21)
+  Total Initial Features: 21
+  Training samples: 9939
+
+[STEP 2] Genetic Algorithm Parameters Setup (Optimized)
+----------------------------------------------------------------------
+Population Size: 50
+Generations: 100
+Mutation Rate: 10.0%
+Crossover Rate: 80.0%
+Elite Size (Elitism): 5
+Tournament Size: 3
+Feature constraints: [8, 15]
+Early Stopping Patience: 25
+Fitness Metric: F1-Score (5-fold CV)
+
+[STEP 3] Initializing population...
+----------------------------------------------------------------------
+✓ Initial population created: 50 individuals
+✓ Initial best fitness (F1): 0.6388
+
+[STEP 4] Starting Genetic Algorithm Optimization...
+----------------------------------------------------------------------
+Generation 001/100 | Best F1: 0.6388 | Avg F1: 0.6113 | Features: 12
+Generation 005/100 | Best F1: 0.6477 | Avg F1: 0.6351 | Features: 12
+Generation 010/100 | Best F1: 0.6515 | Avg F1: 0.6475 | Features: 10
+Generation 015/100 | Best F1: 0.6520 | Avg F1: 0.6506 | Features: 9
+Generation 020/100 | Best F1: 0.6520 | Avg F1: 0.6508 | Features: 9
+Generation 025/100 | Best F1: 0.6520 | Avg F1: 0.6515 | Features: 9
+Generation 030/100 | Best F1: 0.6520 | Avg F1: 0.6512 | Features: 9
+Generation 035/100 | Best F1: 0.6520 | Avg F1: 0.6519 | Features: 9
+
+>>> Early Stopping: No improvement for 25 generations
+>>> Stopping at generation 37/100
+
+[STEP 5] Extracting selected features...
+----------------------------------------------------------------------
+✓ Final Best Fitness (F1): 0.6520
+✓ Total Selected Features: 9 out of 21
+✓ Reduction: 57.1%
+
+Selected Features:
+  1. loc
+  2. v(g)
+  3. ev(g)
+  4. n
+  5. i
+  6. b
+  7. lOCode
+  8. lOBlank
+  9. locCodeAndComment
+
+[STEP 6] Saving convergence curve...
+----------------------------------------------------------------------
+✓ Convergence curve saved to: ../../report/figures/phase2/phase2_ga_convergence_2026-11-14_20-39-06.png
+
+[STEP 7] Filtering X_train...
+----------------------------------------------------------------------
+✓ X_train filtered: (9939, 9)
+
+[STEP 8] Loading and filtering X_test...
+----------------------------------------------------------------------
+✓ X_test loaded: (2485, 21)
+✓ X_test filtered: (2485, 9)
+✅ X_train and X_test both have 9 features now!
+
+[STEP 9] Saving filtered datasets...
+----------------------------------------------------------------------
+✓ Saved: ../../data/processed/X_train_selected_ga.csv
+✓ Saved: ../../data/processed/X_test_selected_ga.csv
+✓ Saved: ../../data/processed/selected_feature_names_ga.txt
+
+======================================================================
+--- GA FEATURE SELECTION COMPLETED ---
+======================================================================
+
+SUMMARY:
+  Original features:  21
+  Selected features:  9
+  Reduction:          57.1%
+  Best Fitness (F1):  0.6520
+  Total generations:  37
+
+OUTPUT FILES:
+  X_train_selected_ga.csv
+  X_test_selected_ga.csv
+  selected_feature_names_ga.txt
+  phase2_ga_convergence_*.png
+
+Report: ../../report/ga_feature_selection_2026-11-14_20-39-06.txt
+Figures: ../../report/figures/phase2
+======================================================================

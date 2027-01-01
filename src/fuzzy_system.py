@@ -2882,12 +2882,10 @@ def run_fuzzy_pipeline():
             "\n[STEP 3] Building membership functions..."
         )
 
-        mfs_params = (
-            calculate_mf_parameters(
-                tree_model,
-                X_train,
-                feature_names,
-            )
+        mfs_params, feature_bounds = calculate_mf_parameters(
+            tree_model,
+            X_train,
+            feature_names,
         )
 
         linguistic_variables = (
@@ -3764,7 +3762,7 @@ def run_fuzzy_pipeline():
 
         json_path = os.path.join(
             paths["report_dir"],
-            f"phase4_mamdani_fuzzy_v4_"
+            f"phase4_mamdani_fuzzy_v5_"
             f"{timestamp}.json",
         )
 
@@ -3842,7 +3840,7 @@ def run_fuzzy_pipeline():
         )
 
         print(
-            "PHASE 4 MAMDANI V4 COMPLETED"
+            "PHASE 4 MAMDANI V5 COMPLETED"
         )
 
         print(

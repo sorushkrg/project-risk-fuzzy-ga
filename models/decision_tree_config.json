@@ -12,7 +12,7 @@
       "locCodeAndComment"
     ],
     "feature_count": 8,
-    "training_date": "2026-11-07_23-39-06"
+    "training_date": "2026-12-21_11-30-16"
   },
   "model_parameters": {
     "max_depth": 7,
@@ -41,19 +41,19 @@
     "total_rules": 40
   },
   "performance_metrics": {
-    "accuracy": 0.6985915492957746,
-    "precision": 0.6272401433691757,
-    "recall": 0.792572463768116,
-    "f1_score": 0.7002801120448179,
-    "roc_auc": 0.7836161571639958,
-    "mcc": 0.41659068916834735,
+    "accuracy": 0.6279461279461279,
+    "precision": 0.33161953727506427,
+    "recall": 0.6433915211970075,
+    "f1_score": 0.43765903307888043,
+    "roc_auc": 0.6885005083236875,
+    "mcc": 0.224690186180687,
     "specificity": 0.6234612599565532,
-    "sensitivity": 0.792572463768116
+    "sensitivity": 0.6433915211970075
   },
   "confusion_matrix": {
     "true_negatives": 861,
     "false_positives": 520,
-    "false_negatives": 229,
-    "true_positives": 875
+    "false_negatives": 143,
+    "true_positives": 258
   }
 }
